@@ -10,7 +10,7 @@ async function startServer() {
 
     initFirebase();
 
-    app.listen(env.port, () => {
+    app.listen(env.port, '0.0.0.0', () => {
       console.log(`[SOLVENN][Server] Running on port ${env.port} (${env.nodeEnv})`);
     });
   } catch (err) {

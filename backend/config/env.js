@@ -1,8 +1,11 @@
 const dotenv = require('dotenv');
 dotenv.config();
 
+const parsedPort = Number.parseInt(String(process.env.PORT || '').trim(), 10);
+const safePort = Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort < 65536 ? parsedPort : 5000;
+
 const env = {
-  port: parseInt(process.env.PORT || '5000', 10),
+  port: safePort,
   nodeEnv: process.env.NODE_ENV || 'development',
   mongodbUri: process.env.MONGODB_URI || '',
   jwtSecret: process.env.JWT_SECRET || 'solven_dev_jwt_secret_change_in_production',
