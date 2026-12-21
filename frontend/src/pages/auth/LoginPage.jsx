@@ -34,6 +34,15 @@ export default function LoginPage() {
 
   const redirectUser = (profileData) => {
     const role = profileData?.user?.role || 'student';
+    if (
+      role === 'student' &&
+      !profileData?.hasApprovedEnrollment &&
+      (!profileData?.applications || profileData.applications.length === 0)
+    ) {
+      toast.info('Account ready! Complete your programme & cohort application to apply.');
+      navigate('/register', { replace: true });
+      return;
+    }
     const dest = location.state?.from || ROLE_DASHBOARD_HOME[role] || '/student';
     navigate(dest, { replace: true });
   };
