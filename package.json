@@ -1,0 +1,15 @@
+{
+  "name": "solven-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SOLVEN Technology Academy & Learning Management Platform",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build": "npm --prefix frontend run build",
+    "seed": "npm --prefix backend run seed",
+    "provision:super-admin": "npm --prefix backend run provision:super-admin",
+    "test:backend": "npm --prefix backend test"
+  }
+}

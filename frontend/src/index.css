@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #3B4266;
+    background-color: #F6F7FF;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', 'Inter', sans-serif;
+    color: #182046;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .solven-container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .solven-card {
+    @apply rounded-2xl border border-[#E1E5FA] bg-white;
+    box-shadow: 0 4px 20px -4px rgba(43, 68, 204, 0.08), 0 1px 3px rgba(24, 32, 70, 0.04);
+  }
+
+  .solven-glass-card {
+    @apply rounded-[28px] border border-white/60 bg-white/45 backdrop-blur-md;
+    box-shadow: 0 20px 50px -15px rgba(43, 68, 204, 0.18);
+  }
+
+  .solven-input {
+    @apply w-full rounded-xl border border-[#DCE0FA] bg-white px-4 py-3 text-sm text-[#182046] placeholder:text-[#9AA0C2] transition focus:border-[#2B44CC] focus:outline-none focus:ring-2 focus:ring-[#2B44CC]/15 disabled:bg-[#F6F7FF] disabled:text-[#8E95B8];
+  }
+
+  .solven-label {
+    @apply mb-1.5 block text-xs font-semibold text-[#3B4266];
+  }
+
+  .solven-hero-bg {
+    background: linear-gradient(135deg, #C4CBFC 0%, #CDD3FD 50%, #C2C9FB 100%);
+  }
+}
+
+.navy-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.navy-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.navy-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
