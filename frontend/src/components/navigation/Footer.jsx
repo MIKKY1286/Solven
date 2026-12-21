@@ -48,7 +48,7 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`SOLVEN on ${label}`}
+                  aria-label={`SOLVENN on ${label}`}
                   title={label}
                   className={`flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${hoverClass}`}
                 >
@@ -63,7 +63,7 @@ export default function Footer() {
               Academy
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><Link to="/about" className="transition hover:text-white">About SOLVEN</Link></li>
+              <li><Link to="/about" className="transition hover:text-white">About SOLVENN</Link></li>
               <li><Link to="/curriculum" className="transition hover:text-white">Learning Curriculum</Link></li>
               <li><Link to="/instructors" className="transition hover:text-white">Our Instructors</Link></li>
               <li><Link to="/faqs" className="transition hover:text-white">Frequently Asked Questions</Link></li>
@@ -96,7 +96,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-[#C7CEFC]/85">
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#F05A1F]" />
-                <span>admissions@solven.academy</span>
+                <span>admissions@solvenn.academy</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#F05A1F]" />
@@ -111,7 +111,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#C7CEFC]/75 sm:flex-row">
-          <p>© {new Date().getFullYear()} SOLVEN Technology Academy. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} SOLVENN Technology Academy. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link to="/privacy-policy" className="transition hover:text-white">
               Privacy Policy

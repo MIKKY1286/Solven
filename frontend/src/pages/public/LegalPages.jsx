@@ -11,7 +11,7 @@ export function PrivacyPolicyPage() {
             <section>
               <h2 className="font-heading text-lg font-bold text-[#18246A]">1. Information We Collect</h2>
               <p className="mt-2">
-                SOLVEN collects personal details you voluntarily provide during admission registration,
+                SOLVENN collects personal details you voluntarily provide during admission registration,
                 account setup, payment verification, and coursework submission—including your full name,
                 email address, phone number, profile photograph, attendance logs, and submitted project files.
               </p>
@@ -28,14 +28,14 @@ export function PrivacyPolicyPage() {
               <h2 className="font-heading text-lg font-bold text-[#18246A]">3. Security & Third-Party Processors</h2>
               <p className="mt-2">
                 Authentication is secured through Firebase Authentication, payments are processed directly
-                through Paystack (SOLVEN never stores raw payment card details), and uploaded learning
+                through Paystack (SOLVENN never stores raw payment card details), and uploaded learning
                 files are hosted securely via Cloudinary. Role-based access controls protect all portal records.
               </p>
             </section>
             <section>
               <h2 className="font-heading text-lg font-bold text-[#18246A]">4. Contact</h2>
               <p className="mt-2">
-                For privacy requests or data deletion inquiries, contact admissions@solven.academy.
+                For privacy requests or data deletion inquiries, contact admissions@solvenn.academy.
               </p>
             </section>
           </div>
@@ -61,7 +61,7 @@ export function TermsPage() {
               <h2 className="font-heading text-lg font-bold text-[#18246A]">1. Admissions & Enrolment</h2>
               <p className="mt-2">
                 Submitting an application and completing tuition payment initiates admissions review.
-                Access to the SOLVEN Student Portal and live cohort classes is granted upon formal
+                Access to the SOLVENN Student Portal and live cohort classes is granted upon formal
                 administrative approval.
               </p>
             </section>
@@ -76,13 +76,13 @@ export function TermsPage() {
               <h2 className="font-heading text-lg font-bold text-[#18246A]">3. Academic Integrity & Conduct</h2>
               <p className="mt-2">
                 Learners are expected to attend scheduled live classes, submit original assignment work,
-                and uphold respectful engineering collaboration across all SOLVEN cohorts.
+                and uphold respectful engineering collaboration across all SOLVENN cohorts.
               </p>
             </section>
             <section>
               <h2 className="font-heading text-lg font-bold text-[#18246A]">4. Certification</h2>
               <p className="mt-2">
-                Official SOLVEN Certificates of Completion are awarded to students who satisfy the
+                Official SOLVENN Certificates of Completion are awarded to students who satisfy the
                 published attendance, curriculum progress, grading, and tuition clearance criteria.
               </p>
             </section>

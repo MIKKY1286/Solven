@@ -79,9 +79,9 @@ app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.get('/', (req, res) => {
   res.json({
     success: true,
-    brand: 'SOLVEN',
+    brand: 'SOLVENN',
     tagline: 'Learn. Build. Become.',
-    message: 'SOLVEN Technology Academy API is running.',
+    message: 'SOLVENN Technology Academy API is running.',
   });
 });
 

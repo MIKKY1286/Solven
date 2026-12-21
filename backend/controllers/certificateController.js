@@ -173,7 +173,7 @@ exports.issueCertificate = asyncHandler(async (req, res) => {
   await createNotification({
     recipient: enrollment.student._id,
     title: 'Certificate Issued!',
-    message: `Your SOLVEN Certificate for ${enrollment.programme.title} (${certificateId}) is now available to download and verify.`,
+    message: `Your SOLVENN Certificate for ${enrollment.programme.title} (${certificateId}) is now available to download and verify.`,
     type: 'certificate',
     link: '/student/certificates',
   });
@@ -233,7 +233,7 @@ exports.verifyCertificatePublic = asyncHandler(async (req, res) => {
     .lean();
 
   if (!certificate) {
-    throw new AppError('No SOLVEN certificate matches this Certificate ID.', 404, 'CERTIFICATE_NOT_FOUND');
+    throw new AppError('No SOLVENN certificate matches this Certificate ID.', 404, 'CERTIFICATE_NOT_FOUND');
   }
 
   return sendSuccess(res, {

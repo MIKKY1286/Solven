@@ -32,7 +32,7 @@ export default function Navbar() {
       }`}
     >
       <div className="solven-container flex h-20 items-center justify-between gap-6">
-        <Link to="/" className="shrink-0" aria-label="SOLVEN Home">
+        <Link to="/" className="shrink-0" aria-label="SOLVENN Home">
           <BrandLogo variant="dark" showTagline />
         </Link>
 

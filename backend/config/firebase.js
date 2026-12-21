@@ -23,9 +23,9 @@ function initFirebase() {
   if (!env.firebaseServiceAccount) {
     initError = 'FIREBASE_SERVICE_ACCOUNT is not configured.';
     if (env.firebaseProjectId) {
-      console.log(`[SOLVEN][Auth] MongoDB JWT auth active; Google Sign-In verified via Google public certs (${env.firebaseProjectId}).`);
+      console.log(`[SOLVENN][Auth] MongoDB JWT auth active; Google Sign-In verified via Google public certs (${env.firebaseProjectId}).`);
     } else {
-      console.warn('[SOLVEN][Firebase] Warning: Neither FIREBASE_SERVICE_ACCOUNT nor FIREBASE_PROJECT_ID is set. Google Sign-In will return 503 until configured.');
+      console.warn('[SOLVENN][Firebase] Warning: Neither FIREBASE_SERVICE_ACCOUNT nor FIREBASE_PROJECT_ID is set. Google Sign-In will return 503 until configured.');
     }
     return null;
   }
@@ -37,11 +37,11 @@ function initFirebase() {
     });
     firebaseInitialized = true;
     initError = null;
-    console.log('[SOLVEN][Firebase] Admin SDK initialized.');
+    console.log('[SOLVENN][Firebase] Admin SDK initialized.');
     return admin;
   } catch (err) {
     initError = `Invalid FIREBASE_SERVICE_ACCOUNT configuration: ${err.message}`;
-    console.error(`[SOLVEN][Firebase] ${initError}`);
+    console.error(`[SOLVENN][Firebase] ${initError}`);
     return null;
   }
 }

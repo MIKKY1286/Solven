@@ -1,4 +1,4 @@
-# SOLVEN Deployment Guide
+# SOLVENN Deployment Guide
 
 Target production architecture:
 - **Frontend:** Vercel (`frontend/`)

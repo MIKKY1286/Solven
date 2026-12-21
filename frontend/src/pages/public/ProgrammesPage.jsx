@@ -19,7 +19,7 @@ export default function ProgrammesPage() {
         <div className="solven-container grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <span className="inline-block rounded-full bg-white/85 px-4 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-[#F05A1F]">
-              SOLVEN Programmes
+              SOLVENN Programmes
             </span>
             <h1 className="mt-4 font-heading text-4xl font-extrabold text-[#182046] sm:text-5xl">
               Structured training tracks built for modern software engineering.
@@ -33,7 +33,7 @@ export default function ProgrammesPage() {
             <div className="overflow-hidden rounded-3xl border border-white/60 shadow-elevated">
               <img
                 src="/images/programmes-hero.jpg"
-                alt="Software engineer building web applications at SOLVEN"
+                alt="Software engineer building web applications at SOLVENN"
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>

@@ -1,5 +1,5 @@
 /**
- * Send a live SOLVEN branded test email via Resend.
+ * Send a live SOLVENN branded test email via Resend.
  * Usage:
  *   node scripts/sendTestEmail.js your-email@example.com [templateName]
  * Template options:
@@ -62,7 +62,7 @@ async function run() {
     });
   }
 
-  console.log('[SOLVEN][TestEmail] Result:', JSON.stringify(result, null, 2));
+  console.log('[SOLVENN][TestEmail] Result:', JSON.stringify(result, null, 2));
   process.exit(result.sent ? 0 : 1);
 }
 

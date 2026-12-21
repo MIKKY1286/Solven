@@ -1,4 +1,4 @@
-# SOLVEN Database Architecture (MongoDB + Mongoose)
+# SOLVENN Database Architecture (MongoDB + Mongoose)
 
 All 18 core models (plus `ContactInquiry`) reside in `backend/models/` with Mongoose schema validation, automatic `createdAt`/`updatedAt` timestamps, referential ObjectIds, and compound indexes.
 

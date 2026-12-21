@@ -1,16 +1,16 @@
-# SOLVEN — Technology Academy & Learning Management Platform
+# SOLVENN — Technology Academy & Learning Management Platform
 
 **Tagline:** *Learn. Build. Become.*  
 **Initial Programmes:** Frontend Development & Backend Development
 
-SOLVEN is a full-stack technology education ecosystem built to manage the complete lifecycle of an online coding academy—from public programme discovery and multi-step student admission with Paystack payments, to live Google Meet classes, Cloudinary-hosted learning materials, graded assignments, attendance tracking, role-based administration, and publicly verifiable PDF certificates.
+SOLVENN is a full-stack technology education ecosystem built to manage the complete lifecycle of an online coding academy—from public programme discovery and multi-step student admission with Paystack payments, to live Google Meet classes, Cloudinary-hosted learning materials, graded assignments, attendance tracking, role-based administration, and publicly verifiable PDF certificates.
 
 ---
 
 ## Architecture Overview
 
 ```
-SOLVEN/
+SOLVENN/
 ├── frontend/          # React 18 + Vite + Tailwind CSS + Framer Motion + AOS + Recharts
 ├── backend/           # Node.js + Express.js + MongoDB/Mongoose + Firebase Admin + Paystack + Resend + Cloudinary
 ├── documentation/     # API.md, DATABASE.md, ENVIRONMENT.md, DEPLOYMENT.md
@@ -52,7 +52,7 @@ npm run provision:super-admin
 ```
 
 ### 4. Start Backend & Frontend Dev Servers
-Run in two terminals from the root `SOLVEN/` folder:
+Run in two terminals from the root `SOLVENN/` folder:
 ```bash
 # Terminal 1 — Backend Express API (http://localhost:5000)
 npm run dev:backend

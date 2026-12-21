@@ -12,13 +12,13 @@ export default function AboutPage() {
         <div className="solven-container grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <span className="inline-block rounded-full bg-white/85 px-4 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-[#F05A1F]">
-              About SOLVEN
+              About SOLVENN
             </span>
             <h1 className="mt-4 font-heading text-4xl font-extrabold text-[#182046] sm:text-5xl">
               Engineering education built on structure, accountability, and real output.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-[#3B4266]">
-              SOLVEN exists to transform committed learners into disciplined software engineers through
+              SOLVENN exists to transform committed learners into disciplined software engineers through
               cohort-based live instruction, rigorous curriculum standards, and practical software delivery.
             </p>
           </div>
@@ -26,7 +26,7 @@ export default function AboutPage() {
             <div className="overflow-hidden rounded-3xl border border-white/60 shadow-elevated">
               <img
                 src="/images/about-campus.jpg"
-                alt="SOLVEN instructors and Nigerian students discussing system architecture"
+                alt="SOLVENN instructors and Nigerian students discussing system architecture"
                 className="aspect-[16/10] w-full object-cover"
               />
             </div>
@@ -49,7 +49,7 @@ export default function AboutPage() {
               disconnected from modern production engineering.
             </p>
             <p>
-              SOLVEN bridges this divide with an integrated academy operating system. From admission
+              SOLVENN bridges this divide with an integrated academy operating system. From admission
               review and live Google Meet sessions to graded project reviews, attendance tracking,
               and verifiable digital certification, every step is intentionally structured.
             </p>
@@ -73,7 +73,7 @@ export default function AboutPage() {
               { icon: Target, variant: 'indigo', title: 'Outcome-Driven', desc: 'Every curriculum module builds directly toward deployable engineering deliverables.' },
               { icon: Layers, variant: 'coral', title: 'Cohort Discipline', desc: 'Fixed intake timelines, live sessions, and structured milestones sustain momentum.' },
               { icon: ShieldCheck, variant: 'indigo', title: 'Quality Admissions', desc: 'Separate payment confirmation and admission approval preserve classroom quality.' },
-              { icon: Award, variant: 'coral', title: 'Verifiable Credentials', desc: 'Every graduate certificate carries a unique ID verifiable publicly on SOLVEN.' },
+              { icon: Award, variant: 'coral', title: 'Verifiable Credentials', desc: 'Every graduate certificate carries a unique ID verifiable publicly on SOLVENN.' },
             ].map((c) => (
               <div key={c.title} className="solven-card p-6">
                 <IconBadge icon={c.icon} variant={c.variant} size="md" />

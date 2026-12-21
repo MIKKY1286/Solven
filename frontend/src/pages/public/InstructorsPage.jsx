@@ -19,7 +19,7 @@ export default function InstructorsPage() {
             Guided by experienced engineers dedicated to your growth.
           </h1>
           <p className="mt-4 max-w-2xl text-base text-slate-300">
-            SOLVEN instructors lead live cohort classes, review assignments line by line, and mentor
+            SOLVENN instructors lead live cohort classes, review assignments line by line, and mentor
             students on real-world software practices.
           </p>
         </div>
@@ -34,7 +34,7 @@ export default function InstructorsPage() {
           ) : instructors.length === 0 ? (
             <EmptyState
               title="Faculty profiles coming soon"
-              description="Only published instructor profiles approved by SOLVEN administration are displayed publicly."
+              description="Only published instructor profiles approved by SOLVENN administration are displayed publicly."
             />
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

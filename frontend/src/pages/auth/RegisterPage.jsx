@@ -101,7 +101,7 @@ export default function RegisterPage() {
     } catch (err) {
       setApiError(
         err?.response?.data?.message ||
-          'Unable to reach the SOLVEN backend API. Start the backend server (`npm run dev:backend`) and seed programmes (`npm run seed`).'
+          'Unable to reach the SOLVENN backend API. Start the backend server (`npm run dev:backend`) and seed programmes (`npm run seed`).'
       );
     } finally {
       setLoadingInit(false);
@@ -304,7 +304,7 @@ export default function RegisterPage() {
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/85 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#F05A1F] shadow-sm">
             <span className="h-2 w-2 rounded-full bg-[#F05A1F]" />
-            SOLVEN Cohort Admissions
+            SOLVENN Cohort Admissions
           </span>
           <h1 className="mt-3.5 font-heading text-3xl font-extrabold text-[#182046] sm:text-4xl">
             Apply for Admission
@@ -436,7 +436,7 @@ export default function RegisterPage() {
                         <TextareaField
                           label="Learning Goal / Motivation (Optional)"
                           rows={3}
-                          placeholder="Briefly share what you hope to build or achieve through SOLVEN..."
+                          placeholder="Briefly share what you hope to build or achieve through SOLVENN..."
                           value={form.motivation}
                           onChange={(e) => updateField('motivation', e.target.value)}
                         />
@@ -696,7 +696,7 @@ export default function RegisterPage() {
                           <p className="mt-1 text-sm text-[#6B7299]">
                             {user
                               ? `You are signed in as ${user.email}. Review your details and submit your application.`
-                              : 'Set a strong password to secure your SOLVEN student portal account.'}
+                              : 'Set a strong password to secure your SOLVENN student portal account.'}
                           </p>
                         </div>
 
@@ -789,7 +789,7 @@ export default function RegisterPage() {
                         )}
 
                         <p className="text-xs leading-relaxed text-[#6B7299]">
-                          By creating your account, you agree to SOLVEN&apos;s{' '}
+                          By creating your account, you agree to SOLVENN&apos;s{' '}
                           <Link to="/terms-and-conditions" className="font-semibold text-[#2B44CC] underline">
                             Terms & Conditions
                           </Link>{' '}

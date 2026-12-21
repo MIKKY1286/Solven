@@ -3,7 +3,7 @@ const router = require('express').Router();
 router.get('/health', (req, res) => {
   res.json({
     success: true,
-    message: 'SOLVEN API is operational.',
+    message: 'SOLVENN API is operational.',
     data: { status: 'ok', timestamp: new Date().toISOString() },
   });
 });

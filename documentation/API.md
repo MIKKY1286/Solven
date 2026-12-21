@@ -1,4 +1,4 @@
-# SOLVEN REST API Documentation
+# SOLVENN REST API Documentation
 
 **Base URL:** `http://localhost:5000/api` (or `https://<render-service>.onrender.com/api`)  
 **Authentication:** `Authorization: Bearer <Firebase_ID_Token>`  

@@ -62,7 +62,7 @@ export function AuthProvider({ children }) {
   };
 
   /**
-   * Firebase Google Sign-In ONLY -> Exchanges Google token for SOLVEN MongoDB JWT
+   * Firebase Google Sign-In ONLY -> Exchanges Google token for SOLVENN MongoDB JWT
    */
   const loginWithGoogle = async () => {
     if (!auth || !googleProvider) {

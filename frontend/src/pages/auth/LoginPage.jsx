@@ -62,7 +62,7 @@ export default function LoginPage() {
   };
 
   const handleReset = () => {
-    toast.info('Need a password reset? Contact admissions@solven.academy or your cohort administrator.');
+    toast.info('Need a password reset? Contact admissions@solvenn.academy or your cohort administrator.');
   };
 
   return (
@@ -78,7 +78,7 @@ export default function LoginPage() {
           >
             <div className="solven-glass-card p-8 sm:p-10">
               <p className="font-heading text-sm font-extrabold tracking-wide text-[#F05A1F]">
-                SOLVEN
+                SOLVENN
               </p>
               <h1 className="mt-1.5 font-heading text-3xl font-extrabold text-[#182046]">
                 Login
@@ -179,7 +179,7 @@ export default function LoginPage() {
               <div className="h-[610px] w-full overflow-hidden">
                 <img
                   src="/images/login-student.jpg"
-                  alt="Nigerian female software engineering student at SOLVEN"
+                  alt="Nigerian female software engineering student at SOLVENN"
                   className="h-full w-full object-cover object-[76%_12%]"
                 />
               </div>

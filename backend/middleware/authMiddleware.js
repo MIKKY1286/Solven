@@ -43,7 +43,7 @@ async function verifyFirebaseTokenOnly(req, res, next) {
 }
 
 /**
- * Verifies SOLVEN JWT (issued by MongoDB login/register or Google exchange)
+ * Verifies SOLVENN JWT (issued by MongoDB login/register or Google exchange)
  * AND loads authoritative user record + role + permissions strictly from MongoDB.
  */
 async function authenticate(req, res, next) {
@@ -73,7 +73,7 @@ async function authenticate(req, res, next) {
 
     if (user.status === 'suspended' || user.status === 'inactive') {
       throw new AppError(
-        'Your account has been suspended or deactivated. Contact SOLVEN administration.',
+        'Your account has been suspended or deactivated. Contact SOLVENN administration.',
         403,
         'ACCOUNT_SUSPENDED'
       );

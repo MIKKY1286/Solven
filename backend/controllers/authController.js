@@ -108,7 +108,7 @@ exports.loginLocal = asyncHandler(async (req, res) => {
   }
 
   if (user.status === 'suspended' || user.status === 'inactive') {
-    throw new AppError('Your account has been suspended. Please contact SOLVEN administration.', 403);
+    throw new AppError('Your account has been suspended. Please contact SOLVENN administration.', 403);
   }
 
   if (!user.passwordHash) {
@@ -137,7 +137,7 @@ exports.loginLocal = asyncHandler(async (req, res) => {
 
 /**
  * Firebase Google Sign-In Exchange (Firebase used EXCLUSIVELY for Google OAuth).
- * Verifies Google token, creates or links the MongoDB user, and returns a SOLVEN JWT.
+ * Verifies Google token, creates or links the MongoDB user, and returns a SOLVENN JWT.
  */
 exports.googleAuth = asyncHandler(async (req, res) => {
   const { uid, email, name, picture } = req.firebaseUser;
@@ -162,7 +162,7 @@ exports.googleAuth = asyncHandler(async (req, res) => {
     });
   } else {
     if (user.status === 'suspended' || user.status === 'inactive') {
-      throw new AppError('Your account has been suspended. Please contact SOLVEN administration.', 403);
+      throw new AppError('Your account has been suspended. Please contact SOLVENN administration.', 403);
     }
     if (!user.firebaseUid || user.firebaseUid.startsWith('pending_')) {
       user.firebaseUid = uid;

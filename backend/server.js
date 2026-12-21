@@ -6,15 +6,15 @@ const { initFirebase } = require('./config/firebase');
 async function startServer() {
   try {
     await connectDB();
-    console.log('[SOLVEN][MongoDB] Connected successfully.');
+    console.log('[SOLVENN][MongoDB] Connected successfully.');
 
     initFirebase();
 
     app.listen(env.port, () => {
-      console.log(`[SOLVEN][Server] Running on port ${env.port} (${env.nodeEnv})`);
+      console.log(`[SOLVENN][Server] Running on port ${env.port} (${env.nodeEnv})`);
     });
   } catch (err) {
-    console.error('[SOLVEN][Startup] Failed to start server:', err.message);
+    console.error('[SOLVENN][Startup] Failed to start server:', err.message);
     process.exit(1);
   }
 }

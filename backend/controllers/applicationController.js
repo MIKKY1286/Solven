@@ -53,7 +53,7 @@ exports.createApplication = asyncHandler(async (req, res) => {
       status: { $ne: APPLICATION_STATUSES.REJECTED },
     });
     if (existingOther) {
-      throw new AppError('You already have an active application on SOLVEN.', 409);
+      throw new AppError('You already have an active application on SOLVENN.', 409);
     }
   }
 

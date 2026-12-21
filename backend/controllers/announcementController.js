@@ -109,7 +109,7 @@ exports.createAnnouncement = asyncHandler(async (req, res) => {
       await Notification.insertMany(
         recipients.map((u) => ({
           recipient: u._id,
-          title: `SOLVEN Announcement: ${announcement.title}`,
+          title: `SOLVENN Announcement: ${announcement.title}`,
           message: announcement.body.slice(0, 180),
           type: 'announcement',
           link: u.role === ROLES.INSTRUCTOR ? '/instructor/announcements' : '/student/announcements',

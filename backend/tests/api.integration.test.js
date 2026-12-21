@@ -25,14 +25,14 @@ let mongoServer;
 
 // Token map for mocked Firebase ID token verification in test mode ONLY
 const tokenMap = {
-  'token-superadmin': { uid: 'uid-superadmin', email: 'superadmin@solven.academy', name: 'Super Admin' },
-  'token-admin-limited': { uid: 'uid-admin-limited', email: 'ops@solven.academy', name: 'Ops Admin' },
-  'token-instructor': { uid: 'uid-instructor', email: 'instructor@solven.academy', name: 'Ada Instructor' },
-  'token-instructor-other': { uid: 'uid-instructor-other', email: 'other.inst@solven.academy', name: 'Other Instructor' },
-  'token-student': { uid: 'uid-student', email: 'student@solven.academy', name: 'Tunde Student' },
+  'token-superadmin': { uid: 'uid-superadmin', email: 'superadmin@solvenn.academy', name: 'Super Admin' },
+  'token-admin-limited': { uid: 'uid-admin-limited', email: 'ops@solvenn.academy', name: 'Ops Admin' },
+  'token-instructor': { uid: 'uid-instructor', email: 'instructor@solvenn.academy', name: 'Ada Instructor' },
+  'token-instructor-other': { uid: 'uid-instructor-other', email: 'other.inst@solvenn.academy', name: 'Other Instructor' },
+  'token-student': { uid: 'uid-student', email: 'student@solvenn.academy', name: 'Tunde Student' },
 };
 
-describe('SOLVEN Backend End-to-End Integration Suite', () => {
+describe('SOLVENN Backend End-to-End Integration Suite', () => {
   let superAdmin;
   let limitedAdmin;
   let instructor;
@@ -73,7 +73,7 @@ describe('SOLVEN Backend End-to-End Integration Suite', () => {
 
     superAdmin = await User.create({
       firebaseUid: 'uid-superadmin',
-      email: 'superadmin@solven.academy',
+      email: 'superadmin@solvenn.academy',
       fullName: 'Super Admin',
       role: ROLES.SUPER_ADMIN,
       status: 'active',
@@ -81,7 +81,7 @@ describe('SOLVEN Backend End-to-End Integration Suite', () => {
 
     limitedAdmin = await User.create({
       firebaseUid: 'uid-admin-limited',
-      email: 'ops@solven.academy',
+      email: 'ops@solvenn.academy',
       fullName: 'Ops Admin',
       role: ROLES.ADMIN,
       permissions: ['manage_applications'],
@@ -90,7 +90,7 @@ describe('SOLVEN Backend End-to-End Integration Suite', () => {
 
     instructor = await User.create({
       firebaseUid: 'uid-instructor',
-      email: 'instructor@solven.academy',
+      email: 'instructor@solvenn.academy',
       fullName: 'Ada Instructor',
       role: ROLES.INSTRUCTOR,
       status: 'active',
@@ -98,7 +98,7 @@ describe('SOLVEN Backend End-to-End Integration Suite', () => {
 
     otherInstructor = await User.create({
       firebaseUid: 'uid-instructor-other',
-      email: 'other.inst@solven.academy',
+      email: 'other.inst@solvenn.academy',
       fullName: 'Other Instructor',
       role: ROLES.INSTRUCTOR,
       status: 'active',

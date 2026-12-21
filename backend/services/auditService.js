@@ -16,7 +16,7 @@ async function logAudit({ req, actor, action, resourceType, resourceId = '', sum
       userAgent: req?.headers?.['user-agent'] || '',
     });
   } catch (err) {
-    console.error('[SOLVEN][Audit] Failed to write audit log:', err.message);
+    console.error('[SOLVENN][Audit] Failed to write audit log:', err.message);
   }
 }
 

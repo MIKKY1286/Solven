@@ -42,7 +42,7 @@ export default function ContactPage() {
     <div>
       <section className="bg-[#18246A] py-20 text-white">
         <div className="solven-container">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#F05A1F]">Contact SOLVEN</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#F05A1F]">Contact SOLVENN</p>
           <h1 className="mt-3 font-heading text-4xl font-extrabold text-white">
             Speak with our admissions & academic team.
           </h1>
@@ -65,7 +65,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="font-semibold text-[#18246A]">Admissions Email</p>
-                    <p className="text-[#6B7299]">admissions@solven.academy</p>
+                    <p className="text-[#6B7299]">admissions@solvenn.academy</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -101,7 +101,7 @@ export default function ContactPage() {
                     Inquiry Received
                   </h3>
                   <p className="mt-2 text-sm text-[#6B7299]">
-                    Thank you for contacting SOLVEN. A team member will respond to your email shortly.
+                    Thank you for contacting SOLVENN. A team member will respond to your email shortly.
                   </p>
                   <Button variant="secondary" className="mt-6" onClick={() => setSubmitted(false)}>
                     Send Another Message

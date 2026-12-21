@@ -25,7 +25,7 @@ export default function CurriculumPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base text-slate-300">
             Explore the full syllabus for Frontend Development and Backend Development—continuously
-            maintained by SOLVEN's academic team.
+            maintained by SOLVENN's academic team.
           </p>
         </div>
       </section>

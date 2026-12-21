@@ -35,7 +35,7 @@ export default function CertificatesManager() {
 
   const handleIssue = async (row) => {
     const ok = await confirmAction({
-      title: `Issue SOLVEN Certificate to ${row.student.fullName}?`,
+      title: `Issue SOLVENN Certificate to ${row.student.fullName}?`,
       text: row.eligible
         ? `Meets all academy criteria (${row.metrics.progressPercentage}% progress, ${row.metrics.attendanceRate}% attendance).`
         : `Note: Student currently has unmet thresholds (${row.reasons.join(' ')}). Issue with administrative override?`,

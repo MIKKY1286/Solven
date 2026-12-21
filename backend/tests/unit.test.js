@@ -15,7 +15,7 @@ const { generateCertificatePdfStream } = require('../services/certificatePdfServ
 const { requireRole, requirePermission } = require('../middleware/authMiddleware');
 const { ROLES } = require('../utils/constants');
 
-describe('SOLVEN Backend Unit & Security Verification', () => {
+describe('SOLVENN Backend Unit & Security Verification', () => {
   it('GET /api/health returns operational status', async () => {
     const res = await request(app).get('/api/health');
     assert.equal(res.status, 200);
@@ -121,7 +121,7 @@ describe('SOLVEN Backend Unit & Security Verification', () => {
           programmeName: 'Frontend Development',
           cohortName: 'Frontend Cohort 01',
           completionDate: new Date(),
-          verificationUrl: 'https://solven.academy/verify/SOL-CERT-2026-TEST01',
+          verificationUrl: 'https://solvenn.academy/verify/SOL-CERT-2026-TEST01',
         },
         mockRes
       );

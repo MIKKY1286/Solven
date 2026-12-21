@@ -60,7 +60,7 @@ function errorHandler(err, req, res, next) {
       : err.message || 'Internal server error';
 
   if (statusCode >= 500 && process.env.NODE_ENV !== 'test') {
-    console.error('[SOLVEN][Error]', err);
+    console.error('[SOLVENN][Error]', err);
   }
 
   return sendError(res, {

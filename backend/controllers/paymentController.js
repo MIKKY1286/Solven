@@ -111,7 +111,7 @@ async function finalizeConfirmedPayment(payment, paystackData = {}) {
       receiptNumber: payment.receiptNumber,
       amount: payment.amount,
       currency: payment.currency,
-      programmeTitle: application.programme?.title || 'SOLVEN Programme',
+      programmeTitle: application.programme?.title || 'SOLVENN Programme',
     });
   }
 
@@ -385,7 +385,7 @@ exports.exportPaymentsCsv = asyncHandler(async (req, res) => {
   ]);
 
   res.setHeader('Content-Type', 'text/csv');
-  res.setHeader('Content-Disposition', 'attachment; filename="solven-payments.csv"');
+  res.setHeader('Content-Disposition', 'attachment; filename="solvenn-payments.csv"');
   return res.status(200).send(csv);
 });
 

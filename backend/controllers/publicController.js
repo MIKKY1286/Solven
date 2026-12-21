@@ -158,7 +158,7 @@ exports.submitContactInquiry = asyncHandler(async (req, res) => {
   if (settings?.branding?.supportEmail) {
     await sendEmail({
       to: settings.branding.supportEmail,
-      subject: `[SOLVEN Inquiry] ${subject}`,
+      subject: `[SOLVENN Inquiry] ${subject}`,
       title: 'New Website Contact Inquiry',
       bodyHtml: `<p><strong>From:</strong> ${fullName} (${email}${phone ? `, ${phone}` : ''})</p>
         <p><strong>Subject:</strong> ${subject}</p>

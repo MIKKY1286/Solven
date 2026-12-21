@@ -10,7 +10,7 @@ function generateCertificatePdfStream(certificate, res) {
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader(
     'Content-Disposition',
-    `attachment; filename="SOLVEN-Certificate-${certificate.certificateId}.pdf"`
+    `attachment; filename="SOLVENN-Certificate-${certificate.certificateId}.pdf"`
   );
 
   doc.pipe(res);
@@ -34,7 +34,7 @@ function generateCertificatePdfStream(certificate, res) {
     .fillColor('#FFFFFF')
     .font('Helvetica-Bold')
     .fontSize(26)
-    .text('SOLVEN', 72, 62, { characterSpacing: 4 });
+    .text('SOLVENN', 72, 62, { characterSpacing: 4 });
 
   doc
     .fillColor('#F05A1F')
@@ -130,7 +130,7 @@ function generateCertificatePdfStream(certificate, res) {
     .fillColor('#101C2C')
     .font('Helvetica-Bold')
     .fontSize(12)
-    .text('Academic Board, SOLVEN', pageWidth - 280, footerY, { width: 200, align: 'right' });
+    .text('Academic Board, SOLVENN', pageWidth - 280, footerY, { width: 200, align: 'right' });
   doc
     .moveTo(pageWidth - 280, footerY + 20)
     .lineTo(pageWidth - 80, footerY + 20)

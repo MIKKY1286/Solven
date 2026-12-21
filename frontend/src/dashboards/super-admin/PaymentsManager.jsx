@@ -44,7 +44,7 @@ export default function PaymentsManager() {
     const url = window.URL.createObjectURL(new Blob([res.data]));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'solven-payments.csv';
+    a.download = 'solvenn-payments.csv';
     a.click();
   };
 
@@ -154,7 +154,7 @@ export default function PaymentsManager() {
         {receipt && (
           <div className="space-y-3 text-sm">
             <div className="rounded-lg bg-[#18246A] p-4 text-white">
-              <p className="text-[11px] uppercase tracking-wider text-[#F05A1F]">SOLVEN Tuition Receipt</p>
+              <p className="text-[11px] uppercase tracking-wider text-[#F05A1F]">SOLVENN Tuition Receipt</p>
               <p className="mt-1 font-heading text-2xl font-extrabold">
                 {formatCurrency(receipt.amount, receipt.currency)}
               </p>

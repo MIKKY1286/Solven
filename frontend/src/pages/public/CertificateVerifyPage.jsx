@@ -51,10 +51,10 @@ export default function CertificateVerifyPage() {
             <ShieldCheck className="h-6 w-6" />
           </div>
           <h1 className="mt-4 font-heading text-3xl font-extrabold text-[#18246A]">
-            Verify a SOLVEN Certificate
+            Verify a SOLVENN Certificate
           </h1>
           <p className="mt-2 text-sm text-[#6B7299]">
-            Enter the unique Certificate ID printed on a SOLVEN credential to confirm authenticity.
+            Enter the unique Certificate ID printed on a SOLVENN credential to confirm authenticity.
           </p>
         </div>
 

@@ -7,7 +7,7 @@ export default function NotFoundPage() {
       <p className="font-mono text-sm font-bold text-[#2B44CC]">404</p>
       <h1 className="mt-2 font-heading text-3xl font-extrabold text-[#18246A]">Page not found</h1>
       <p className="mt-2 max-w-md text-sm text-[#6B7299]">
-        The SOLVEN page you requested could not be found or has moved.
+        The SOLVENN page you requested could not be found or has moved.
       </p>
       <Link to="/" className="mt-6">
         <Button>Return to Homepage</Button>

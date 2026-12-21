@@ -28,8 +28,8 @@ function renderSummaryRows(rows = []) {
 }
 
 function renderBaseLayout({
-  preheader = 'SOLVEN Technology Academy Notification',
-  category = 'SOLVEN ACADEMY',
+  preheader = 'SOLVENN Technology Academy Notification',
+  category = 'SOLVENN ACADEMY',
   title,
   greeting = '',
   introHtml = '',
@@ -76,7 +76,7 @@ function renderBaseLayout({
                 <table width="100%" cellpadding="0" cellspacing="0">
                   <tr>
                     <td>
-                      <div style="font-size:22px;font-weight:800;letter-spacing:0.1em;color:#FFFFFF;">SOLVEN</div>
+                      <div style="font-size:22px;font-weight:800;letter-spacing:0.1em;color:#FFFFFF;">SOLVENN</div>
                       <div style="margin-top:4px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#F05A1F;">Learn. Build. Become.</div>
                     </td>
                     <td align="right" valign="middle">
@@ -108,9 +108,9 @@ function renderBaseLayout({
                 <table width="100%" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="font-size:12px;line-height:1.6;color:#6B7299;">
-                      <strong style="color:#182046;">SOLVEN Technology Academy</strong><br/>
+                      <strong style="color:#182046;">SOLVENN Technology Academy</strong><br/>
                       Live Online Engineering Cohorts &bull; Lagos, Nigeria<br/>
-                      Need help? <a href="mailto:admissions@solven.academy" style="color:#2B44CC;text-decoration:none;font-weight:600;">admissions@solven.academy</a>
+                      Need help? <a href="mailto:admissions@solvenn.academy" style="color:#2B44CC;text-decoration:none;font-weight:600;">admissions@solvenn.academy</a>
                     </td>
                     <td align="right" valign="bottom" style="font-size:11px;color:#6B7299;">
                       <a href="${env.frontendUrl}" style="color:#2B44CC;text-decoration:none;font-weight:600;">Open Portal</a>
@@ -129,13 +129,13 @@ function renderBaseLayout({
 
 const templates = {
   registrationConfirmation: ({ fullName, referenceCode, programmeTitle, cohortName }) => ({
-    subject: `SOLVEN Application Received — Ref ${referenceCode}`,
+    subject: `SOLVENN Application Received — Ref ${referenceCode}`,
     html: renderBaseLayout({
       preheader: `Application ${referenceCode} received for ${programmeTitle}.`,
       category: 'ADMISSIONS',
       title: 'Application Submitted Successfully',
       greeting: `Hello ${fullName},`,
-      introHtml: `<p style="margin:0;">Thank you for applying to <strong>SOLVEN Technology Academy</strong>. Your application has been registered in our admissions system.</p>`,
+      introHtml: `<p style="margin:0;">Thank you for applying to <strong>SOLVENN Technology Academy</strong>. Your application has been registered in our admissions system.</p>`,
       summaryRows: [
         { label: 'Application Reference', value: referenceCode, accent: true },
         { label: 'Programme Track', value: programmeTitle },
@@ -150,7 +150,7 @@ const templates = {
   }),
 
   paymentConfirmation: ({ fullName, reference, receiptNumber, amount, currency, programmeTitle }) => ({
-    subject: `SOLVEN Payment Confirmed — Receipt ${receiptNumber}`,
+    subject: `SOLVENN Payment Confirmed — Receipt ${receiptNumber}`,
     html: renderBaseLayout({
       preheader: `Tuition payment of ${currency} ${Number(amount).toLocaleString()} verified.`,
       category: 'PAYMENT RECEIPT',
@@ -172,13 +172,13 @@ const templates = {
   }),
 
   applicationApproved: ({ fullName, programmeTitle, cohortName }) => ({
-    subject: `Welcome to SOLVEN — Admission Approved for ${programmeTitle}`,
+    subject: `Welcome to SOLVENN — Admission Approved for ${programmeTitle}`,
     html: renderBaseLayout({
       preheader: `Congratulations ${fullName}! Your admission into ${programmeTitle} is approved.`,
       category: 'ADMISSION APPROVED',
       title: 'Congratulations — You Are Admitted!',
-      greeting: `Welcome to SOLVEN, ${fullName}!`,
-      introHtml: `<p style="margin:0;">We are thrilled to inform you that your admission into <strong>${escapeHtml(programmeTitle)}</strong> has been formally approved by the SOLVEN Admissions Board.</p>`,
+      greeting: `Welcome to SOLVENN, ${fullName}!`,
+      introHtml: `<p style="margin:0;">We are thrilled to inform you that your admission into <strong>${escapeHtml(programmeTitle)}</strong> has been formally approved by the SOLVENN Admissions Board.</p>`,
       summaryRows: [
         { label: 'Programme Track', value: programmeTitle, accent: true },
         { label: 'Cohort', value: cohortName },
@@ -192,13 +192,13 @@ const templates = {
   }),
 
   applicationRejected: ({ fullName, programmeTitle, reason }) => ({
-    subject: `SOLVEN Application Update — ${programmeTitle}`,
+    subject: `SOLVENN Application Update — ${programmeTitle}`,
     html: renderBaseLayout({
       preheader: `Update regarding your application for ${programmeTitle}.`,
       category: 'ADMISSIONS UPDATE',
       title: 'Application Decision Update',
       greeting: `Hello ${fullName},`,
-      introHtml: `<p style="margin:0;">Thank you for your interest in <strong>${escapeHtml(programmeTitle)}</strong> at SOLVEN. After careful review, we are unable to approve your admission for this intake at this time.</p>`,
+      introHtml: `<p style="margin:0;">Thank you for your interest in <strong>${escapeHtml(programmeTitle)}</strong> at SOLVENN. After careful review, we are unable to approve your admission for this intake at this time.</p>`,
       calloutHtml: reason
         ? `<strong>Admissions Note:</strong> ${escapeHtml(reason)}`
         : 'If you have questions regarding your application or payment, please reach out to our admissions team.',
@@ -264,25 +264,25 @@ const templates = {
   }),
 
   announcementPublished: ({ title, body, scopeLabel }) => ({
-    subject: `SOLVEN Announcement: ${title}`,
+    subject: `SOLVENN Announcement: ${title}`,
     html: renderBaseLayout({
       preheader: `${scopeLabel}: ${title}`,
       category: `${scopeLabel} NOTICE`,
       title,
       introHtml: `<p style="margin:0;">${escapeHtml(body).replace(/\n/g, '<br/>')}</p>`,
-      ctaLabel: 'View in SOLVEN Portal',
+      ctaLabel: 'View in SOLVENN Portal',
       ctaUrl: `${env.frontendUrl}/student/announcements`,
     }),
   }),
 
   certificateIssued: ({ fullName, programmeName, certificateId, verificationUrl }) => ({
-    subject: `Your SOLVEN Certificate is Ready — ${programmeName}`,
+    subject: `Your SOLVENN Certificate is Ready — ${programmeName}`,
     html: renderBaseLayout({
       preheader: `Congratulations ${fullName}! Certificate ${certificateId} has been issued.`,
       category: 'GRADUATION CREDENTIAL',
       title: 'Official Certificate of Completion Issued',
       greeting: `Congratulations, ${fullName}!`,
-      introHtml: `<p style="margin:0;">You have satisfied all academic, attendance, and project requirements for <strong>${escapeHtml(programmeName)}</strong> and been awarded an official verifiable SOLVEN credential.</p>`,
+      introHtml: `<p style="margin:0;">You have satisfied all academic, attendance, and project requirements for <strong>${escapeHtml(programmeName)}</strong> and been awarded an official verifiable SOLVENN credential.</p>`,
       summaryRows: [
         { label: 'Graduate', value: fullName },
         { label: 'Programme Completed', value: programmeName, accent: true },
@@ -296,7 +296,7 @@ const templates = {
   genericNotice: ({ title, bodyHtml, ctaLabel, ctaUrl }) => ({
     subject: title,
     html: renderBaseLayout({
-      category: 'SOLVEN',
+      category: 'SOLVENN',
       title,
       introHtml: bodyHtml,
       ctaLabel,

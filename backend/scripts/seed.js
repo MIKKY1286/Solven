@@ -34,7 +34,7 @@ const BACKEND_MODULES = [
 
 const DEFAULT_FAQS = [
   {
-    question: 'How are live classes delivered at SOLVEN?',
+    question: 'How are live classes delivered at SOLVENN?',
     answer: 'All live classes are instructor-led and conducted via Google Meet. Once your admission is approved, your Student Portal displays your cohort timetable, upcoming topics, and one-click Join Class buttons.',
     category: 'Learning Experience',
     order: 1,
@@ -49,7 +49,7 @@ const DEFAULT_FAQS = [
   },
   {
     question: 'Can I pay my programme tuition in deposits or instalments?',
-    answer: 'Yes. SOLVEN supports full payment, initial deposits, and structured instalment plans as configured for each programme and cohort by academy administration.',
+    answer: 'Yes. SOLVENN supports full payment, initial deposits, and structured instalment plans as configured for each programme and cohort by academy administration.',
     category: 'Payments',
     order: 3,
     published: true,
@@ -63,7 +63,7 @@ const DEFAULT_FAQS = [
   },
   {
     question: 'Will I receive a verifiable certificate upon completion?',
-    answer: 'Yes. Graduates who meet the academy attendance, curriculum progress, and grading thresholds receive an official SOLVEN Certificate of Completion with a unique Certificate ID and public verification URL.',
+    answer: 'Yes. Graduates who meet the academy attendance, curriculum progress, and grading thresholds receive an official SOLVENN Certificate of Completion with a unique Certificate ID and public verification URL.',
     category: 'Certification',
     order: 5,
     published: true,
@@ -72,7 +72,7 @@ const DEFAULT_FAQS = [
 
 async function seed() {
   await connectDB();
-  console.log('[SOLVEN][Seed] Connected to MongoDB.');
+  console.log('[SOLVENN][Seed] Connected to MongoDB.');
 
   // 1. Seed Platform Settings (no fabricated student testimonials!)
   let settings = await Setting.findOne({ key: 'platform' });
@@ -82,7 +82,7 @@ async function seed() {
       testimonials: [],
       faqs: DEFAULT_FAQS,
     });
-    console.log('[SOLVEN][Seed] Created platform settings & default FAQs.');
+    console.log('[SOLVENN][Seed] Created platform settings & default FAQs.');
   } else if (!settings.faqs || settings.faqs.length === 0) {
     settings.faqs = DEFAULT_FAQS;
     await settings.save();
@@ -135,7 +135,7 @@ async function seed() {
         ],
       }))
     );
-    console.log('[SOLVEN][Seed] Created Frontend Development programme & 12 modules.');
+    console.log('[SOLVENN][Seed] Created Frontend Development programme & 12 modules.');
   }
 
   // 3. Seed Backend Development Programme
@@ -185,7 +185,7 @@ async function seed() {
         ],
       }))
     );
-    console.log('[SOLVEN][Seed] Created Backend Development programme & 12 modules.');
+    console.log('[SOLVENN][Seed] Created Backend Development programme & 12 modules.');
   }
 
   // 4. Seed Open Upcoming Cohorts (dates relative to current date)
@@ -207,7 +207,7 @@ async function seed() {
       scheduleSummary: 'Tue & Thu • 7:00 PM WAT (Live via Google Meet)',
       status: 'upcoming',
     });
-    console.log('[SOLVEN][Seed] Created Frontend Cohort 01.');
+    console.log('[SOLVENN][Seed] Created Frontend Cohort 01.');
   }
 
   const beCohortExists = await Cohort.findOne({ code: 'SOL-BE-2027-Q1' });
@@ -223,14 +223,14 @@ async function seed() {
       scheduleSummary: 'Mon & Wed • 7:00 PM WAT (Live via Google Meet)',
       status: 'upcoming',
     });
-    console.log('[SOLVEN][Seed] Created Backend Cohort 01.');
+    console.log('[SOLVENN][Seed] Created Backend Cohort 01.');
   }
 
-  console.log('[SOLVEN][Seed] Seed completed successfully.');
+  console.log('[SOLVENN][Seed] Seed completed successfully.');
   process.exit(0);
 }
 
 seed().catch((err) => {
-  console.error('[SOLVEN][Seed] Error:', err);
+  console.error('[SOLVENN][Seed] Error:', err);
   process.exit(1);
 });

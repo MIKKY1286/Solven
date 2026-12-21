@@ -64,13 +64,13 @@ const WHY_SOLVEN = [
     icon: Briefcase,
     variant: 'coral',
     title: 'Career-Focused Development',
-    description: 'Git workflows, security fundamentals, architecture reviews, and verifiable SOLVEN certification upon completion.',
+    description: 'Git workflows, security fundamentals, architecture reviews, and verifiable SOLVENN certification upon completion.',
   },
 ];
 
 const JOURNEY_STEPS = [
   { step: '01', title: 'Explore Programmes', text: 'Compare Frontend and Backend tracks, review module syllabi, and check cohort schedules.' },
-  { step: '02', title: 'Apply for Admission', text: 'Select your preferred programme and open cohort, then create your SOLVEN student account.' },
+  { step: '02', title: 'Apply for Admission', text: 'Select your preferred programme and open cohort, then create your SOLVENN student account.' },
   { step: '03', title: 'Complete Payment', text: 'Pay securely through Paystack using full tuition, deposit, or configured instalment options.' },
   { step: '04', title: 'Get Approved', text: 'Our admissions board verifies your payment and approves your seat to maintain cohort quality.' },
   { step: '05', title: 'Start Learning', text: 'Access live Google Meet classes, curated learning materials, and your structured curriculum.' },
@@ -113,7 +113,7 @@ export default function HomePage() {
               <div className="solven-glass-card p-8 sm:p-10">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/85 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#F05A1F] shadow-sm">
                   <span className="h-2 w-2 rounded-full bg-[#F05A1F]" />
-                  SOLVEN • Learn. Build. Become.
+                  SOLVENN • Learn. Build. Become.
                 </span>
 
                 <h1 className="mt-5 font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-[#182046] sm:text-5xl">
@@ -175,7 +175,7 @@ export default function HomePage() {
                 <div className="h-[440px] w-full overflow-hidden rounded-t-[32px] sm:h-[520px] lg:h-[630px] lg:rounded-none">
                   <img
                     src="/images/hero-student.jpg"
-                    alt="Nigerian software engineering student at SOLVEN holding laptop and notebooks"
+                    alt="Nigerian software engineering student at SOLVENN holding laptop and notebooks"
                     className="h-full w-full object-cover object-[76%_12%]"
                   />
                 </div>
@@ -208,7 +208,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 3: ABOUT SOLVEN — Rich Editorial Photography + Mission */}
+      {/* SECTION 3: ABOUT SOLVENN — Rich Editorial Photography + Mission */}
       <section className="border-b border-[#E1E5FA] bg-white py-20 lg:py-24">
         <div className="solven-container">
           <div className="grid items-center gap-12 lg:grid-cols-12" data-aos="fade-up">
@@ -216,7 +216,7 @@ export default function HomePage() {
               <div className="overflow-hidden rounded-3xl border border-[#E1E5FA] shadow-elevated">
                 <img
                   src="/images/about-academy.jpg"
-                  alt="Nigerian software engineers collaborating at SOLVEN"
+                  alt="Nigerian software engineers collaborating at SOLVENN"
                   className="aspect-[4/3] w-full object-cover transition duration-500 hover:scale-[1.02]"
                 />
               </div>
@@ -235,13 +235,13 @@ export default function HomePage() {
 
             <div className="space-y-5 lg:col-span-6">
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#F05A1F]">
-                About SOLVEN
+                About SOLVENN
               </p>
               <h2 className="font-heading text-3xl font-extrabold leading-tight text-[#182046] sm:text-4xl">
                 Built like a modern engineering organization, not a passive video library.
               </h2>
               <p className="text-base leading-relaxed text-[#3B4266]">
-                SOLVEN is a dedicated technology education academy committed to closing the gap
+                SOLVENN is a dedicated technology education academy committed to closing the gap
                 between watching tutorials and engineering dependable software in production.
               </p>
               <p className="text-base leading-relaxed text-[#3B4266]">
@@ -474,13 +474,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 5: WHY SOLVEN — Paired with Live Student Experience Photo */}
+      {/* SECTION 5: WHY SOLVENN — Paired with Live Student Experience Photo */}
       <section className="border-y border-[#E1E5FA] bg-white py-20 lg:py-24">
         <div className="solven-container">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5" data-aos="fade-up">
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#F05A1F]">
-                Why Choose SOLVEN
+                Why Choose SOLVENN
               </p>
               <h2 className="mt-2 font-heading text-3xl font-extrabold text-[#182046] sm:text-4xl">
                 An academic standard built around measurable engineering outcomes.
@@ -493,7 +493,7 @@ export default function HomePage() {
               <div className="relative mt-7 overflow-hidden rounded-3xl border border-[#E1E5FA] shadow-elevated">
                 <img
                   src="/images/live-cohort.jpg"
-                  alt="Nigerian student attending live SOLVEN coding session"
+                  alt="Nigerian student attending live SOLVENN coding session"
                   className="aspect-[4/3] w-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-xl bg-[#18246A]/90 px-4 py-2 text-xs font-bold text-white backdrop-blur-sm">
@@ -656,7 +656,7 @@ export default function HomePage() {
             <div className="mt-8 rounded-2xl border border-dashed border-[#2B44CC]/30 bg-[#F6F7FF] p-8 text-center">
               <p className="text-sm text-[#6B7299]">
                 Published instructor profiles appear here automatically once approved and published
-                by SOLVEN administration.
+                by SOLVENN administration.
               </p>
             </div>
           )}
@@ -672,7 +672,7 @@ export default function HomePage() {
                 Learner Stories
               </p>
               <h2 className="mt-2 font-heading text-3xl font-extrabold text-[#182046]">
-                Verified reflections from SOLVEN learners.
+                Verified reflections from SOLVENN learners.
               </h2>
             </div>
 
@@ -753,7 +753,7 @@ export default function HomePage() {
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#3B4266]">
               Applications are reviewed per cohort. Choose your track, secure your seat, and join
-              live instructor-led engineering training at SOLVEN.
+              live instructor-led engineering training at SOLVENN.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <Button size="lg" variant="primary" onClick={() => navigate('/register')}>

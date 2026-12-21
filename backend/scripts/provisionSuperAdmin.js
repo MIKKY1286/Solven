@@ -13,15 +13,15 @@ const { ROLES, ADMIN_PERMISSIONS } = require('../utils/constants');
 
 async function provisionSuperAdmin() {
   const email = (process.env.SUPER_ADMIN_EMAIL || '').toLowerCase().trim();
-  const fullName = (process.env.SUPER_ADMIN_NAME || 'SOLVEN Super Admin').trim();
+  const fullName = (process.env.SUPER_ADMIN_NAME || 'SOLVENN Super Admin').trim();
   const password = process.env.SUPER_ADMIN_PASSWORD || '';
 
   if (!email) {
-    console.error('[SOLVEN][Provision] SUPER_ADMIN_EMAIL is required in .env');
+    console.error('[SOLVENN][Provision] SUPER_ADMIN_EMAIL is required in .env');
     process.exit(1);
   }
   if (!password || password.length < 8) {
-    console.error('[SOLVEN][Provision] SUPER_ADMIN_PASSWORD (min 8 chars) is required in .env');
+    console.error('[SOLVENN][Provision] SUPER_ADMIN_PASSWORD (min 8 chars) is required in .env');
     process.exit(1);
   }
 
@@ -41,7 +41,7 @@ async function provisionSuperAdmin() {
     user.permissions = ADMIN_PERMISSIONS;
     user.status = 'active';
     await user.save();
-    console.log(`[SOLVEN][Provision] Updated existing SUPER_ADMIN in MongoDB: ${email}`);
+    console.log(`[SOLVENN][Provision] Updated existing SUPER_ADMIN in MongoDB: ${email}`);
   } else {
     user = await User.create({
       email,
@@ -52,7 +52,7 @@ async function provisionSuperAdmin() {
       permissions: ADMIN_PERMISSIONS,
       status: 'active',
     });
-    console.log(`[SOLVEN][Provision] Provisioned new SUPER_ADMIN in MongoDB: ${email}`);
+    console.log(`[SOLVENN][Provision] Provisioned new SUPER_ADMIN in MongoDB: ${email}`);
   }
 
   await AuditLog.create({
@@ -69,6 +69,6 @@ async function provisionSuperAdmin() {
 }
 
 provisionSuperAdmin().catch((err) => {
-  console.error('[SOLVEN][Provision] Failed:', err.message);
+  console.error('[SOLVENN][Provision] Failed:', err.message);
   process.exit(1);
 });

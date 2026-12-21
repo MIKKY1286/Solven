@@ -40,7 +40,7 @@ async function deleteFromCloudinary(publicId, resourceType = 'auto') {
   try {
     await cloudinary.uploader.destroy(publicId, { resource_type: resourceType === 'auto' ? 'raw' : resourceType });
   } catch (err) {
-    console.warn('[SOLVEN][Cloudinary] Cleanup warning:', err.message);
+    console.warn('[SOLVENN][Cloudinary] Cleanup warning:', err.message);
   }
 }
 

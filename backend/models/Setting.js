@@ -32,9 +32,9 @@ const settingSchema = new mongoose.Schema(
       index: true,
     },
     branding: {
-      academyName: { type: String, default: 'SOLVEN' },
+      academyName: { type: String, default: 'SOLVENN' },
       tagline: { type: String, default: 'Learn. Build. Become.' },
-      supportEmail: { type: String, default: 'admissions@solven.academy' },
+      supportEmail: { type: String, default: 'admissions@solvenn.academy' },
       supportPhone: { type: String, default: '+234 (0) 800 765 8360' },
       address: { type: String, default: 'Lagos, Nigeria (Live Online Globally)' },
       socialLinks: {
@@ -60,8 +60,8 @@ const settingSchema = new mongoose.Schema(
       },
     },
     email: {
-      senderName: { type: String, default: 'SOLVEN Academy' },
-      replyTo: { type: String, default: 'admissions@solven.academy' },
+      senderName: { type: String, default: 'SOLVENN Academy' },
+      replyTo: { type: String, default: 'admissions@solvenn.academy' },
       enableLifecycleEmails: { type: Boolean, default: true },
     },
     certificateEligibility: {

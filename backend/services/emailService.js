@@ -9,7 +9,7 @@ async function dispatchEmail({ to, subject, html }) {
   if (!resendClient) {
     if (env.nodeEnv !== 'test') {
       console.log(
-        `[SOLVEN][Email][Dry-Run] RESEND_API_KEY not set. Would send "${subject}" to ${
+        `[SOLVENN][Email][Dry-Run] RESEND_API_KEY not set. Would send "${subject}" to ${
           Array.isArray(to) ? to.join(', ') : to
         }`
       );
@@ -25,12 +25,12 @@ async function dispatchEmail({ to, subject, html }) {
       html,
     });
     if (result?.error) {
-      console.error('[SOLVEN][Email] Resend API error:', result.error.message);
+      console.error('[SOLVENN][Email] Resend API error:', result.error.message);
       return { sent: false, reason: result.error.message };
     }
     return { sent: true, id: result?.data?.id || null };
   } catch (err) {
-    console.error('[SOLVEN][Email] Send error:', err.message);
+    console.error('[SOLVENN][Email] Send error:', err.message);
     return { sent: false, reason: err.message };
   }
 }

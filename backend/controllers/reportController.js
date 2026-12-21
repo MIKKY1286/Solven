@@ -239,7 +239,7 @@ exports.exportReportCsv = asyncHandler(async (req, res) => {
       { label: 'Enrolled At', value: (r) => new Date(r.enrolledAt).toISOString() },
     ]);
     res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', 'attachment; filename="solven-enrollments-report.csv"');
+    res.setHeader('Content-Disposition', 'attachment; filename="solvenn-enrollments-report.csv"');
     return res.send(csv);
   }
 
@@ -257,6 +257,6 @@ exports.exportReportCsv = asyncHandler(async (req, res) => {
     { label: 'Remarks', key: 'remarks' },
   ]);
   res.setHeader('Content-Type', 'text/csv');
-  res.setHeader('Content-Disposition', 'attachment; filename="solven-attendance-report.csv"');
+  res.setHeader('Content-Disposition', 'attachment; filename="solvenn-attendance-report.csv"');
   return res.send(csv);
 });

@@ -143,7 +143,7 @@ export default function SettingsManager() {
       <div className="solven-card p-6">
         <h2 className="font-heading text-base font-bold text-[#18246A]">Resend Email Templates — Live Test</h2>
         <p className="mt-1 text-xs text-[#6B7299]">
-          Preview and send any branded SOLVEN lifecycle email template directly through your Resend API key.
+          Preview and send any branded SOLVENN lifecycle email template directly through your Resend API key.
         </p>
         <form onSubmit={handleSendTestEmail} className="mt-4 grid gap-3 sm:grid-cols-12 items-end">
           <InputField
@@ -157,7 +157,7 @@ export default function SettingsManager() {
           />
           <SelectField
             className="sm:col-span-4"
-            label="SOLVEN Email Template"
+            label="SOLVENN Email Template"
             value={testEmail.template}
             onChange={(e) => setTestEmail({ ...testEmail, template: e.target.value })}
           >

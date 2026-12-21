@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: solven-backend-api
+    name: solvenn-backend-api
     runtime: node
     rootDir: backend
     buildCommand: npm install

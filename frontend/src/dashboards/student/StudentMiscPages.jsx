@@ -78,7 +78,7 @@ export function StudentAnnouncements() {
     <div className="space-y-6">
       <div>
         <h1 className="font-heading text-2xl font-extrabold text-[#18246A]">Announcements</h1>
-        <p className="mt-1 text-sm text-[#6B7299]">Updates from your instructors and SOLVEN administration.</p>
+        <p className="mt-1 text-sm text-[#6B7299]">Updates from your instructors and SOLVENN administration.</p>
       </div>
       {loading ? (
         <LoadingSpinner />
@@ -139,7 +139,7 @@ export function StudentCertificates() {
         <EmptyState
           icon={Award}
           title="No certificates issued yet"
-          description="Upon completing your programme requirements, SOLVEN administration will issue your verifiable certificate here."
+          description="Upon completing your programme requirements, SOLVENN administration will issue your verifiable certificate here."
         />
       ) : (
         <div className="grid gap-5 md:grid-cols-2">

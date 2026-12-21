@@ -1,4 +1,4 @@
-# SOLVEN Environment & Integrations Guide
+# SOLVENN Environment & Integrations Guide
 
 Never commit real `.env` files or service account credentials to Git. Use `.env.example` as templates.
 
@@ -24,15 +24,15 @@ FIREBASE_SERVICE_ACCOUNT=
 PAYSTACK_SECRET_KEY=
 PAYSTACK_WEBHOOK_SECRET=
 RESEND_API_KEY=
-EMAIL_FROM=SOLVEN Academy <admissions@solven.academy>
+EMAIL_FROM=SOLVENN Academy <admissions@solvenn.academy>
 CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
 FRONTEND_URL=http://localhost:5173
 
 # Used only by `npm run provision:super-admin`
-SUPER_ADMIN_EMAIL=superadmin@solven.academy
-SUPER_ADMIN_NAME=SOLVEN Super Admin
+SUPER_ADMIN_EMAIL=superadmin@solvenn.academy
+SUPER_ADMIN_NAME=SOLVENN Super Admin
 SUPER_ADMIN_PASSWORD=ChangeMeNow123!
 ```
 

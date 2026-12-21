@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
  *
  * Uses a real discrete 2D wave-equation height-field simulation rendered into
  * an offscreen buffer with subtle specular light refraction tuned for the
- * SOLVEN periwinkle hero surface (#C7CEFC).
+ * SOLVENN periwinkle hero surface (#C7CEFC).
  */
 export default function WaterRippleCanvas({ containerRef }) {
   const canvasRef = useRef(null);

@@ -101,7 +101,7 @@ function PendingAdmissionPortal() {
             </h1>
             <p className="mt-1 text-sm text-slate-300">
               Full Student Learning Dashboard access unlocks automatically once your admission is
-              approved by SOLVEN administration.
+              approved by SOLVENN administration.
             </p>
           </div>
 
