@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import PublicLayout from './layouts/PublicLayout';
 import ProtectedRoute from './routes/ProtectedRoute';
+import ScrollToTopButton from './components/common/ScrollToTopButton';
 import { ROLES } from './constants';
 
 // Public & Auth Pages
@@ -64,6 +65,7 @@ export default function App() {
     <BrowserRouter>
       <ToastProvider>
         <AuthProvider>
+          <ScrollToTopButton />
           <Routes>
             {/* Public Website */}
             <Route element={<PublicLayout />}>
