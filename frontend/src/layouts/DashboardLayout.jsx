@@ -5,12 +5,14 @@ import BrandLogo from '../components/common/BrandLogo';
 import NotificationBell from '../components/navigation/NotificationBell';
 import { Avatar } from '../components/common/States';
 import { useAuth } from '../context/AuthContext';
-import { ROLE_LABELS } from '../constants';
+import { ROLE_LABELS, ROLE_DASHBOARD_HOME } from '../constants';
 
 export default function DashboardLayout({ portalTitle, navItems = [] }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+
+  const dashboardHome = navItems[0]?.to || ROLE_DASHBOARD_HOME[user?.role] || '/student';
 
   const handleLogout = async () => {
     await logout();
@@ -20,7 +22,7 @@ export default function DashboardLayout({ portalTitle, navItems = [] }) {
   const SidebarContent = () => (
     <div className="flex h-full flex-col bg-[#18246A] text-[#C7CEFC]">
       <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
-        <Link to="/" onClick={() => setSidebarOpen(false)}>
+        <Link to={dashboardHome} onClick={() => setSidebarOpen(false)} title={`${portalTitle} Home`}>
           <BrandLogo variant="light" size="sm" />
         </Link>
         <button
