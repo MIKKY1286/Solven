@@ -3,7 +3,8 @@ const asyncHandler = require('../utils/asyncHandler');
 const { sendSuccess, AppError } = require('../utils/apiResponse');
 const { ROLES } = require('../utils/constants');
 const { assertInstructorCohortAccess } = require('../middleware/authMiddleware');
-const { notifyCohortStudents } = require('../services/notificationService');
+const { notifyCohortStudents, notifyCohortInstructors, notifyAdmins } = require('../services/notificationService');
+const { sendPushToUsers } = require('../services/pushService');
 const { Notification } = require('../models');
 const { emailTemplates } = require('../services/emailService');
 
@@ -85,6 +86,13 @@ exports.createAnnouncement = asyncHandler(async (req, res) => {
       type: 'announcement',
       link: '/student/announcements',
     });
+    await notifyCohortInstructors(cohort._id, {
+      title: `Cohort Announcement: ${announcement.title}`,
+      message: announcement.body.slice(0, 180),
+      type: 'announcement',
+      link: '/instructor/announcements',
+      excludeUserId: req.user._id,
+    });
     const emails = students
       .filter((s) => s.preferences?.emailNotifications !== false)
       .map((s) => s.email);
@@ -102,7 +110,7 @@ exports.createAnnouncement = asyncHandler(async (req, res) => {
       status: 'active',
       role: { $in: [ROLES.STUDENT, ROLES.INSTRUCTOR] },
     })
-      .select('_id email preferences')
+      .select('_id email role preferences')
       .lean();
 
     if (recipients.length) {
@@ -116,6 +124,24 @@ exports.createAnnouncement = asyncHandler(async (req, res) => {
         })),
         { ordered: false }
       );
+      const studentIds = recipients.filter((u) => u.role === ROLES.STUDENT).map((u) => u._id);
+      const instructorIds = recipients.filter((u) => u.role === ROLES.INSTRUCTOR).map((u) => u._id);
+      if (studentIds.length) {
+        sendPushToUsers(studentIds, {
+          title: `SOLVENN Announcement: ${announcement.title}`,
+          body: announcement.body.slice(0, 180),
+          url: '/student/announcements',
+          type: 'announcement',
+        }).catch(() => {});
+      }
+      if (instructorIds.length) {
+        sendPushToUsers(instructorIds, {
+          title: `SOLVENN Announcement: ${announcement.title}`,
+          body: announcement.body.slice(0, 180),
+          url: '/instructor/announcements',
+          type: 'announcement',
+        }).catch(() => {});
+      }
       const emails = recipients
         .filter((u) => u.preferences?.emailNotifications !== false)
         .map((u) => u.email);
@@ -128,6 +154,14 @@ exports.createAnnouncement = asyncHandler(async (req, res) => {
         });
       }
     }
+
+    await notifyAdmins({
+      title: `SOLVENN Announcement: ${announcement.title}`,
+      message: announcement.body.slice(0, 180),
+      type: 'announcement',
+      pathSuffix: '/announcements',
+      excludeUserId: req.user._id,
+    });
   }
 
   const populated = await Announcement.findById(announcement._id)

@@ -42,15 +42,16 @@ export default function InstructorOverview() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Assigned Cohorts" value={data?.assignedCohortsCount || 0} icon={Layers} />
-        <StatCard label="Total Students" value={data?.totalStudents || 0} icon={Users} accent="navy" />
-        <StatCard label="Upcoming Classes" value={data?.upcomingClassesCount || 0} icon={Video} accent="blue" />
+        <StatCard label="Assigned Cohorts" value={data?.assignedCohortsCount || 0} icon={Layers} to="/instructor/cohorts" />
+        <StatCard label="Total Students" value={data?.totalStudents || 0} icon={Users} accent="navy" to="/instructor/cohorts" />
+        <StatCard label="Upcoming Classes" value={data?.upcomingClassesCount || 0} icon={Video} accent="blue" to="/instructor/schedule" />
         <StatCard
           label="Pending Grading"
           value={data?.pendingGradingCount || 0}
           subtext={`${data?.totalAssignmentsCount || 0} assignments`}
           icon={ClipboardList}
           accent="amber"
+          to="/instructor/assignments"
         />
       </div>
 

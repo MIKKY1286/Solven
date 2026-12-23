@@ -3,7 +3,11 @@ const asyncHandler = require('../utils/asyncHandler');
 const { sendSuccess, AppError } = require('../utils/apiResponse');
 const { ROLES } = require('../utils/constants');
 const { assertInstructorCohortAccess } = require('../middleware/authMiddleware');
-const { isValidMeetUrl, scheduleSessionConference } = require('../services/calendarService');
+const {
+  isValidMeetUrl,
+  scheduleSessionConference,
+  cancelGoogleCalendarEvent,
+} = require('../services/calendarService');
 const { notifyCohortStudents } = require('../services/notificationService');
 const { emailTemplates } = require('../services/emailService');
 
@@ -65,13 +69,17 @@ exports.createClassSession = asyncHandler(async (req, res) => {
     scheduledDate,
     startTime,
     durationMinutes = 90,
-    meetLink,
+    meetLink = '',
+    autoGenerateMeet = false,
   } = req.body;
 
-  if (!title || !cohortId || !scheduledDate || !startTime || !meetLink) {
-    throw new AppError('Title, cohort, date, start time, and Google Meet link are required.', 400);
+  if (!title || !cohortId || !scheduledDate || !startTime) {
+    throw new AppError('Title, cohort, date, and start time are required.', 400);
   }
-  if (!isValidMeetUrl(meetLink)) {
+  if (!autoGenerateMeet && !meetLink) {
+    throw new AppError('Please provide a Google Meet link or enable automatic Google Calendar Meet generation.', 400);
+  }
+  if (meetLink && !isValidMeetUrl(meetLink)) {
     throw new AppError('Please provide a valid Google Meet URL (https://meet.google.com/...).', 400);
   }
 
@@ -82,10 +90,12 @@ exports.createClassSession = asyncHandler(async (req, res) => {
 
   const conference = await scheduleSessionConference({
     title,
+    description,
     scheduledDate,
     startTime,
     durationMinutes,
     manualMeetLink: meetLink,
+    autoGenerateMeet: Boolean(autoGenerateMeet),
   });
 
   const session = await ClassSession.create({
@@ -163,6 +173,10 @@ exports.updateClassSession = asyncHandler(async (req, res) => {
     }
   }
   await session.save();
+
+  if (session.status === 'cancelled' && session.calendarEventId) {
+    await cancelGoogleCalendarEvent(session.calendarEventId);
+  }
 
   const dateStr = new Date(session.scheduledDate).toDateString();
   const students = await notifyCohortStudents(session.cohort._id, {

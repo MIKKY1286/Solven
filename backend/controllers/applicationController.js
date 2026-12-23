@@ -4,7 +4,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const { sendSuccess, AppError } = require('../utils/apiResponse');
 const { APPLICATION_STATUSES, PAYMENT_TYPES } = require('../utils/constants');
 const { emailTemplates } = require('../services/emailService');
-const { createNotification } = require('../services/notificationService');
+const { createNotification, notifyAdmins } = require('../services/notificationService');
 const { logAudit } = require('../services/auditService');
 
 function generateReferenceCode() {
@@ -99,6 +99,14 @@ exports.createApplication = asyncHandler(async (req, res) => {
     message: `Your application (${application.referenceCode}) for ${programme.title} has been created. Complete payment to enter admissions review.`,
     type: 'registration',
     link: '/student',
+  });
+
+  await notifyAdmins({
+    title: 'New Student Application',
+    message: `${application.fullName} applied for ${programme.title} (${cohort.name}) — Ref ${application.referenceCode}.`,
+    type: 'registration',
+    pathSuffix: '/applications',
+    permission: 'manage_applications',
   });
 
   await emailTemplates.registrationConfirmation({

@@ -1,0 +1,25 @@
+{
+  "name": "SOLVENN Technology Academy",
+  "short_name": "SOLVENN",
+  "description": "Learn. Build. Become. Structured Frontend & Backend Engineering Academy and Learning Management Platform.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#18246A",
+  "background_color": "#F6F7FF",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -32,7 +32,8 @@ const classSessionSchema = z.object({
   scheduledDate: z.string().min(4, 'Date is required'),
   startTime: z.string().min(2, 'Start time is required'),
   durationMinutes: z.coerce.number().min(15).max(480).default(90),
-  meetLink: z.string().url('Valid Google Meet URL is required'),
+  meetLink: z.string().url('Valid Google Meet URL is required').optional().or(z.literal('')).default(''),
+  autoGenerateMeet: z.boolean().optional().default(false),
 });
 
 const attendanceMarkSchema = z.object({

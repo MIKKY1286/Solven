@@ -18,5 +18,6 @@ router.delete('/faqs/:faqId', requirePermission('manage_settings'), ctrl.deleteF
 router.get('/audit-logs', requireRole(ROLES.SUPER_ADMIN), ctrl.listAuditLogs);
 router.get('/inquiries', requirePermission('manage_applications'), ctrl.listInquiries);
 router.post('/test-email', requireRole(ROLES.SUPER_ADMIN), ctrl.sendTestEmail);
+router.post('/test-paystack', requireRole(ROLES.SUPER_ADMIN), ctrl.testPaystackConnection);
 
 module.exports = router;

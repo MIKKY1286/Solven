@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckSquare, Megaphone, Award, Download, Copy, Save } from 'lucide-react';
+import { CheckSquare, Megaphone, Award, Download, Copy, Save, KeyRound, Receipt } from 'lucide-react';
 import api, { API_BASE_URL } from '../../services/api';
 import StatCard from '../../components/cards/StatCard';
 import DataTable from '../../components/tables/DataTable';
@@ -9,8 +9,8 @@ import { InputField } from '../../components/forms/FormControls';
 import { LoadingSpinner, EmptyState, Avatar } from '../../components/common/States';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
-import { ATTENDANCE_STATUS_META } from '../../constants';
-import { formatDate, extractApiError } from '../../utils/formatters';
+import { ATTENDANCE_STATUS_META, PAYMENT_STATUS_META } from '../../constants';
+import { formatDate, formatCurrency, extractApiError } from '../../utils/formatters';
 
 export function StudentAttendance() {
   const [data, setData] = useState(null);
@@ -181,6 +181,43 @@ export function StudentProfile() {
     user?.preferences?.emailNotifications !== false
   );
   const [saving, setSaving] = useState(false);
+  const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
+  const [changingPw, setChangingPw] = useState(false);
+  const [myPayments, setMyPayments] = useState([]);
+
+  useEffect(() => {
+    if (user?.role === 'student') {
+      api
+        .get('/payments/me')
+        .then((res) => setMyPayments(res.data.data || []))
+        .catch(() => {});
+    }
+  }, [user?.role]);
+
+  const handleChangePassword = async (e) => {
+    e.preventDefault();
+    if (pwForm.newPassword.length < 8) {
+      toast.error('New password must be at least 8 characters.');
+      return;
+    }
+    if (pwForm.newPassword !== pwForm.confirmPassword) {
+      toast.error('New passwords do not match.');
+      return;
+    }
+    try {
+      setChangingPw(true);
+      await api.post('/auth/change-password', {
+        currentPassword: pwForm.currentPassword,
+        newPassword: pwForm.newPassword,
+      });
+      setPwForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+      toast.success('Password updated successfully.');
+    } catch (err) {
+      toast.error(extractApiError(err));
+    } finally {
+      setChangingPw(false);
+    }
+  };
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -254,6 +291,80 @@ export function StudentProfile() {
           </div>
         </form>
       </div>
+
+      {/* Password & Security */}
+      <div className="solven-card p-6">
+        <h2 className="flex items-center gap-2 font-heading text-base font-bold text-[#18246A]">
+          <KeyRound className="h-4 w-4 text-[#2B44CC]" /> Account Security & Password
+        </h2>
+        <p className="mt-1 text-xs text-[#6B7299]">
+          Update your password or set a password for email sign-in.
+        </p>
+        <form onSubmit={handleChangePassword} className="mt-4 space-y-4">
+          <InputField
+            label="Current Password (leave blank if you signed up with Google only)"
+            type="password"
+            value={pwForm.currentPassword}
+            onChange={(e) => setPwForm({ ...pwForm, currentPassword: e.target.value })}
+          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <InputField
+              label="New Password"
+              type="password"
+              required
+              minLength={8}
+              placeholder="Minimum 8 characters"
+              value={pwForm.newPassword}
+              onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })}
+            />
+            <InputField
+              label="Confirm New Password"
+              type="password"
+              required
+              minLength={8}
+              value={pwForm.confirmPassword}
+              onChange={(e) => setPwForm({ ...pwForm, confirmPassword: e.target.value })}
+            />
+          </div>
+          <Button type="submit" variant="navy" loading={changingPw}>
+            <KeyRound className="h-4 w-4" /> Update Password
+          </Button>
+        </form>
+      </div>
+
+      {/* Student Tuition Payments & Receipts */}
+      {user?.role === 'student' && (
+        <div className="solven-card p-6">
+          <h2 className="flex items-center gap-2 font-heading text-base font-bold text-[#18246A]">
+            <Receipt className="h-4 w-4 text-[#2B44CC]" /> My Tuition Payments & Receipts
+          </h2>
+          {myPayments.length === 0 ? (
+            <p className="mt-3 text-xs text-[#6B7299]">No payment transactions recorded yet.</p>
+          ) : (
+            <div className="mt-4 space-y-2.5">
+              {myPayments.map((p) => {
+                const m = PAYMENT_STATUS_META[p.status] || { label: p.status, tone: 'slate' };
+                return (
+                  <div
+                    key={p._id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E1E5FA] bg-[#F6F7FF]/60 px-4 py-3 text-xs"
+                  >
+                    <div>
+                      <p className="font-bold text-[#18246A]">
+                        {formatCurrency(p.amount, p.currency)} • {p.programme?.title || 'SOLVENN Tuition'}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[11px] text-[#6B7299]">
+                        {p.receiptNumber || p.reference} • {formatDate(p.paidAt || p.createdAt)}
+                      </p>
+                    </div>
+                    <Badge tone={m.tone}>{m.label}</Badge>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

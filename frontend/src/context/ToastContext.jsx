@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback, useMemo } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -14,7 +14,13 @@ export function ToastProvider({ children }) {
   const showToast = useCallback(
     (message, type = 'success', duration = 4200) => {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-      setToasts((prev) => [...prev, { id, message, type }]);
+      setToasts((prev) => {
+        // Deduplicate identical active message and cap stack at 4 toasts
+        if (prev.some((t) => t.message === message && t.type === type)) {
+          return prev;
+        }
+        return [...prev.slice(-3), { id, message, type }];
+      });
       if (duration > 0) {
         setTimeout(() => removeToast(id), duration);
       }
@@ -22,11 +28,14 @@ export function ToastProvider({ children }) {
     [removeToast]
   );
 
-  const toast = {
-    success: (msg) => showToast(msg, 'success'),
-    error: (msg) => showToast(msg, 'error', 5500),
-    info: (msg) => showToast(msg, 'info'),
-  };
+  const toast = useMemo(
+    () => ({
+      success: (msg) => showToast(msg, 'success'),
+      error: (msg) => showToast(msg, 'error', 5500),
+      info: (msg) => showToast(msg, 'info'),
+    }),
+    [showToast]
+  );
 
   return (
     <ToastContext.Provider value={toast}>

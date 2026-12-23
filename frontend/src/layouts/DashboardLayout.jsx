@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
 import { Menu, X, LogOut, ExternalLink } from 'lucide-react';
 import BrandLogo from '../components/common/BrandLogo';
+import InstallAppButton from '../components/common/InstallAppButton';
 import NotificationBell from '../components/navigation/NotificationBell';
 import { Avatar } from '../components/common/States';
 import { useAuth } from '../context/AuthContext';
@@ -112,7 +113,8 @@ export default function DashboardLayout({ portalTitle, navItems = [] }) {
             <span className="font-heading text-sm font-bold text-[#182046]">{portalTitle}</span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <InstallAppButton variant="compact" className="hidden md:inline-flex" />
             <Link
               to="/"
               className="hidden items-center gap-1.5 rounded-xl border border-[#E1E5FA] px-3 py-1.5 text-xs font-semibold text-[#2B44CC] transition hover:bg-[#F6F7FF] sm:inline-flex"

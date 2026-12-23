@@ -4,7 +4,7 @@ const { sendSuccess, AppError } = require('../utils/apiResponse');
 const { ASSIGNMENT_STATUSES, ROLES } = require('../utils/constants');
 const { assertInstructorCohortAccess } = require('../middleware/authMiddleware');
 const { uploadBufferToCloudinary } = require('../services/cloudinaryService');
-const { createNotification } = require('../services/notificationService');
+const { createNotification, notifyCohortInstructors } = require('../services/notificationService');
 const { emailTemplates } = require('../services/emailService');
 
 exports.submitAssignment = asyncHandler(async (req, res) => {
@@ -81,6 +81,13 @@ exports.submitAssignment = asyncHandler(async (req, res) => {
       maxScore: assignment.maxScore,
     });
   }
+
+  await notifyCohortInstructors(assignment.cohort, {
+    title: existing ? `Assignment Resubmitted: ${assignment.title}` : `New Assignment Submission: ${assignment.title}`,
+    message: `${req.user.fullName} submitted work for "${assignment.title}"${isLate ? ' (Late)' : ''}.`,
+    type: 'assignment',
+    link: '/instructor/assignments',
+  });
 
   return sendSuccess(res, {
     statusCode: existing ? 200 : 201,

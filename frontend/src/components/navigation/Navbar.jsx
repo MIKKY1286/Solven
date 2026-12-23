@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X, LayoutDashboard } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 import Button from '../common/Button';
+import InstallAppButton from '../common/InstallAppButton';
 import { useAuth } from '../../context/AuthContext';
 import { ROLE_DASHBOARD_HOME } from '../../constants';
 
@@ -130,6 +131,7 @@ export default function Navbar() {
           </nav>
 
           <div className="mt-4 flex flex-col gap-2.5 border-t border-[#E1E5FA] pt-4">
+            <InstallAppButton className="w-full" />
             {user ? (
               <Button
                 variant="navy"

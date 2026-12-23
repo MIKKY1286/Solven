@@ -9,6 +9,7 @@ const {
 const asyncHandler = require('../utils/asyncHandler');
 const { sendSuccess, AppError } = require('../utils/apiResponse');
 const { sendEmail } = require('../services/emailService');
+const { notifyAdmins } = require('../services/notificationService');
 
 async function getOrCreateSettings() {
   let settings = await Setting.findOne({ key: 'platform' });
@@ -152,6 +153,13 @@ exports.submitContactInquiry = asyncHandler(async (req, res) => {
     phone: phone || '',
     subject,
     message,
+  });
+
+  await notifyAdmins({
+    title: `New Contact Inquiry: ${subject}`,
+    message: `${fullName} (${email}) sent a message: "${message.slice(0, 140)}${message.length > 140 ? '...' : ''}"`,
+    type: 'system',
+    pathSuffix: '/settings',
   });
 
   const settings = await getOrCreateSettings();

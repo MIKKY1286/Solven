@@ -56,7 +56,8 @@ export default function ProgrammeDetailPage({ fixedSlug }) {
                   <Clock className="h-4 w-4 text-[#F05A1F]" /> {programme.durationLabel}
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-[#F05A1F]" /> {programme.modules?.length || 12} Modules
+                  <BookOpen className="h-4 w-4 text-[#F05A1F]" />{' '}
+                  {programme.modules?.length ? `${programme.modules.length} Modules` : 'Hands-on Syllabus'}
                 </span>
                 <span>• {programme.weeklyCommitment}</span>
               </div>
@@ -101,33 +102,39 @@ export default function ProgrammeDetailPage({ fixedSlug }) {
             </p>
 
             <div className="mt-6 space-y-4">
-              {(programme.modules || []).map((mod) => (
-                <div key={mod._id} className="solven-card p-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <span className="inline-block rounded bg-[#ECEFFF] px-2.5 py-0.5 text-xs font-bold text-[#2B44CC]">
-                        Module {String(mod.order).padStart(2, '0')}
-                      </span>
-                      <h3 className="mt-2 font-heading text-lg font-bold text-[#18246A]">
-                        {mod.title}
-                      </h3>
-                      {mod.summary && (
-                        <p className="mt-1.5 text-sm text-[#6B7299]">{mod.summary}</p>
-                      )}
+              {(programme.modules || []).length > 0 ? (
+                (programme.modules || []).map((mod) => (
+                  <div key={mod._id} className="solven-card p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <span className="inline-block rounded bg-[#ECEFFF] px-2.5 py-0.5 text-xs font-bold text-[#2B44CC]">
+                          Module {String(mod.order).padStart(2, '0')}
+                        </span>
+                        <h3 className="mt-2 font-heading text-lg font-bold text-[#18246A]">
+                          {mod.title}
+                        </h3>
+                        {mod.summary && (
+                          <p className="mt-1.5 text-sm text-[#6B7299]">{mod.summary}</p>
+                        )}
+                      </div>
                     </div>
+                    {mod.objectives?.length > 0 && (
+                      <ul className="mt-4 grid gap-2 border-t border-[#E1E5FA] pt-4 sm:grid-cols-2">
+                        {mod.objectives.map((obj) => (
+                          <li key={obj} className="flex items-start gap-2 text-xs text-[#3B4266]">
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2B44CC]" />
+                            <span>{obj}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                  {mod.objectives?.length > 0 && (
-                    <ul className="mt-4 grid gap-2 border-t border-[#E1E5FA] pt-4 sm:grid-cols-2">
-                      {mod.objectives.map((obj) => (
-                        <li key={obj} className="flex items-start gap-2 text-xs text-[#3B4266]">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2B44CC]" />
-                          <span>{obj}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                ))
+              ) : (
+                <div className="solven-card p-6 text-sm text-[#6B7299]">
+                  Detailed week-by-week modules for <strong className="text-[#18246A]">{programme.title}</strong> are being finalised by our academic team. Review the technologies and learning outcomes on the right, or apply to reserve your cohort seat.
                 </div>
-              ))}
+              )}
             </div>
           </div>
 

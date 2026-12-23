@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import { CheckCircle2, XCircle, MessageSquarePlus, Search } from 'lucide-react';
+import { CheckCircle2, XCircle, MessageSquarePlus, Search, Clock } from 'lucide-react';
 import api from '../../services/api';
 import DataTable from '../../components/tables/DataTable';
 import Button from '../../components/common/Button';
@@ -66,6 +66,16 @@ export default function ApplicationsManager() {
     try {
       await api.post(`/applications/${app._id}/reject`, { reason });
       toast.info('Application rejected and applicant notified.');
+      load();
+    } catch (err) {
+      toast.error(extractApiError(err));
+    }
+  };
+
+  const handleMarkUnderReview = async (app) => {
+    try {
+      await api.patch(`/applications/${app._id}/under-review`);
+      toast.info(`Marked ${app.referenceCode} as Under Review.`);
       load();
     } catch (err) {
       toast.error(extractApiError(err));
@@ -184,13 +194,18 @@ export default function ApplicationsManager() {
             align: 'right',
             render: (a) => (
               <div className="inline-flex items-center gap-1.5">
+                {a.status === 'payment_confirmed' && (
+                  <Button size="xs" variant="mint" onClick={() => handleMarkUnderReview(a)} title="Mark Under Review">
+                    <Clock className="h-3.5 w-3.5" /> Review
+                  </Button>
+                )}
                 {a.status !== 'approved' && (
                   <>
                     <Button size="xs" variant="primary" onClick={() => handleApprove(a)}>
                       <CheckCircle2 className="h-3.5 w-3.5" /> Approve
                     </Button>
                     {a.status !== 'rejected' && (
-                      <Button size="xs" variant="secondary" onClick={() => handleReject(a)}>
+                      <Button size="xs" variant="secondary" onClick={() => handleReject(a)} title="Reject application">
                         <XCircle className="h-3.5 w-3.5 text-red-600" />
                       </Button>
                     )}

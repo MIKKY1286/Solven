@@ -14,6 +14,7 @@ module.exports = {
   Attendance: require('./Attendance'),
   Announcement: require('./Announcement'),
   Notification: require('./Notification'),
+  PushSubscription: require('./PushSubscription'),
   Certificate: require('./Certificate'),
   AuditLog: require('./AuditLog'),
   Setting: require('./Setting'),

@@ -79,10 +79,34 @@ export default function PaymentsManager() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Confirmed Revenue" value={formatCurrency(summary.totalRevenue || 0)} icon={CreditCard} />
-        <StatCard label="Successful" value={summary.successfulCount || 0} icon={CheckCircle2} accent="emerald" />
-        <StatCard label="Pending Amount" value={formatCurrency(summary.pendingAmount || 0)} subtext={`${summary.pendingCount || 0} pending`} icon={Clock} accent="amber" />
-        <StatCard label="Failed" value={summary.failedCount || 0} icon={XCircle} accent="navy" />
+        <StatCard
+          label="Confirmed Revenue"
+          value={formatCurrency(summary.totalRevenue || 0)}
+          icon={CreditCard}
+          onClick={() => { setStatusFilter('success'); setPage(1); }}
+        />
+        <StatCard
+          label="Successful"
+          value={summary.successfulCount || 0}
+          icon={CheckCircle2}
+          accent="emerald"
+          onClick={() => { setStatusFilter('success'); setPage(1); }}
+        />
+        <StatCard
+          label="Pending Amount"
+          value={formatCurrency(summary.pendingAmount || 0)}
+          subtext={`${summary.pendingCount || 0} pending`}
+          icon={Clock}
+          accent="amber"
+          onClick={() => { setStatusFilter('pending'); setPage(1); }}
+        />
+        <StatCard
+          label="Failed"
+          value={summary.failedCount || 0}
+          icon={XCircle}
+          accent="navy"
+          onClick={() => { setStatusFilter('failed'); setPage(1); }}
+        />
       </div>
 
       <DataTable

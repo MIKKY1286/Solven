@@ -63,27 +63,41 @@ export default function CurriculumPage() {
 
               {activeProg && (
                 <div className="mt-8 grid gap-5 md:grid-cols-2">
-                  {(activeProg.modules || []).map((mod) => (
-                    <div key={mod._id} className="solven-card p-6">
-                      <span className="inline-block rounded bg-[#ECEFFF] px-2.5 py-0.5 text-xs font-bold text-[#2B44CC]">
-                        Module {String(mod.order).padStart(2, '0')}
-                      </span>
-                      <h3 className="mt-3 font-heading text-lg font-bold text-[#18246A]">
-                        {mod.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm text-[#6B7299]">{mod.summary}</p>
-                      {mod.objectives?.length > 0 && (
-                        <ul className="mt-4 space-y-1.5 border-t border-[#E1E5FA] pt-3">
-                          {mod.objectives.map((o) => (
-                            <li key={o} className="flex items-start gap-2 text-xs text-[#3B4266]">
-                              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2B44CC]" />
-                              <span>{o}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  ))}
+                  {(activeProg.modules || []).length > 0
+                    ? (activeProg.modules || []).map((mod) => (
+                        <div key={mod._id} className="solven-card p-6">
+                          <span className="inline-block rounded bg-[#ECEFFF] px-2.5 py-0.5 text-xs font-bold text-[#2B44CC]">
+                            Module {String(mod.order).padStart(2, '0')}
+                          </span>
+                          <h3 className="mt-3 font-heading text-lg font-bold text-[#18246A]">
+                            {mod.title}
+                          </h3>
+                          <p className="mt-1.5 text-sm text-[#6B7299]">{mod.summary}</p>
+                          {mod.objectives?.length > 0 && (
+                            <ul className="mt-4 space-y-1.5 border-t border-[#E1E5FA] pt-3">
+                              {mod.objectives.map((o) => (
+                                <li key={o} className="flex items-start gap-2 text-xs text-[#3B4266]">
+                                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2B44CC]" />
+                                  <span>{o}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      ))
+                    : (activeProg.outcomes || []).map((outcome, idx) => (
+                        <div key={outcome} className="solven-card p-6">
+                          <span className="inline-block rounded bg-[#ECEFFF] px-2.5 py-0.5 text-xs font-bold text-[#2B44CC]">
+                            Focus Area {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <h3 className="mt-3 font-heading text-lg font-bold text-[#18246A]">
+                            {outcome}
+                          </h3>
+                          <p className="mt-1.5 text-sm text-[#6B7299]">
+                            Practical studio workshops, mentor critiques, and portfolio deliverables.
+                          </p>
+                        </div>
+                      ))}
                 </div>
               )}
             </>

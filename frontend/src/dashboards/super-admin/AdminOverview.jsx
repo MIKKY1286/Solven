@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   Users,
   UserCheck,
@@ -21,11 +22,15 @@ import {
   Bar,
 } from 'recharts';
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import StatCard from '../../components/cards/StatCard';
 import { LoadingSpinner, ErrorState } from '../../components/common/States';
 import { formatCurrency, formatDateTime, extractApiError } from '../../utils/formatters';
 
 export default function AdminOverview() {
+  const { hasPermission } = useAuth();
+  const location = useLocation();
+  const base = location.pathname.startsWith('/admin') ? '/admin' : '/super-admin';
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -54,6 +59,13 @@ export default function AdminOverview() {
   const programmeBreakdown = data?.charts?.programmeBreakdown || [];
   const activities = data?.recentActivities || [];
 
+  const routeIfAllowed = (path, permission) =>
+    !permission || hasPermission(permission) ? `${base}${path}` : undefined;
+
+  const scrollToActivities = () => {
+    document.getElementById('recent-activities')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <div className="space-y-6">
       <div>
@@ -65,16 +77,46 @@ export default function AdminOverview() {
 
       {/* Primary KPI Grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Total Students" value={kpis.totalStudents ?? 0} icon={Users} accent="navy" />
-        <StatCard label="Active Enrolled" value={kpis.activeStudents ?? 0} icon={UserCheck} />
-        <StatCard label="Pending Applications" value={kpis.pendingApplications ?? 0} icon={FileText} accent="amber" />
-        <StatCard label="Active Instructors" value={kpis.totalInstructors ?? 0} icon={GraduationCap} accent="blue" />
-        <StatCard label="Active Cohorts" value={kpis.activeCohorts ?? 0} icon={Layers} accent="navy" />
+        <StatCard
+          label="Total Students"
+          value={kpis.totalStudents ?? 0}
+          icon={Users}
+          accent="navy"
+          to={routeIfAllowed('/students', 'manage_students')}
+        />
+        <StatCard
+          label="Active Enrolled"
+          value={kpis.activeStudents ?? 0}
+          icon={UserCheck}
+          to={routeIfAllowed('/students', 'manage_students')}
+        />
+        <StatCard
+          label="Pending Applications"
+          value={kpis.pendingApplications ?? 0}
+          icon={FileText}
+          accent="amber"
+          to={routeIfAllowed('/applications', 'manage_applications')}
+        />
+        <StatCard
+          label="Active Instructors"
+          value={kpis.totalInstructors ?? 0}
+          icon={GraduationCap}
+          accent="blue"
+          to={routeIfAllowed('/instructors', 'manage_instructors')}
+        />
+        <StatCard
+          label="Active Cohorts"
+          value={kpis.activeCohorts ?? 0}
+          icon={Layers}
+          accent="navy"
+          to={routeIfAllowed('/cohorts', 'manage_cohorts')}
+        />
         <StatCard
           label="Total Revenue"
           value={formatCurrency(kpis.totalRevenue || 0)}
           subtext={`${kpis.successfulPaymentsCount || 0} confirmed payments`}
           icon={CreditCard}
+          to={routeIfAllowed('/payments', 'manage_payments')}
         />
         <StatCard
           label="Pending Payments"
@@ -82,6 +124,7 @@ export default function AdminOverview() {
           subtext={`${kpis.pendingPaymentsCount || 0} pending transactions`}
           icon={Clock}
           accent="amber"
+          to={routeIfAllowed('/payments', 'manage_payments')}
         />
         <StatCard
           label="Recent Audit Events"
@@ -89,6 +132,7 @@ export default function AdminOverview() {
           subtext="Latest platform logs"
           icon={Activity}
           accent="blue"
+          onClick={scrollToActivities}
         />
       </div>
 
@@ -146,7 +190,7 @@ export default function AdminOverview() {
       </div>
 
       {/* Recent Activities */}
-      <div className="solven-card p-6">
+      <div id="recent-activities" className="solven-card scroll-mt-24 p-6">
         <h2 className="font-heading text-base font-bold text-[#18246A]">Recent Platform Activities</h2>
         {activities.length === 0 ? (
           <p className="mt-3 text-sm text-[#6B7299]">No recent audit logs recorded yet.</p>

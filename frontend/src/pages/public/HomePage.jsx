@@ -28,6 +28,7 @@ import WaterRippleCanvas from '../../components/common/WaterRippleCanvas';
 import { Avatar } from '../../components/common/States';
 import { usePublicData } from '../../hooks/usePublicData';
 import { formatCurrency } from '../../utils/formatters';
+import { getProgrammeVisual } from '../../utils/programmeVisuals';
 
 const WHY_SOLVEN = [
   {
@@ -282,14 +283,10 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          <div className={`mt-12 grid gap-8 ${programmes.length >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
             {programmes.length > 0
               ? programmes.map((prog, idx) => {
-                  const isBackend = prog.slug?.includes('backend');
-                  const Icon = isBackend ? Server : Code2;
-                  const coverImg = isBackend
-                    ? '/images/programme-backend.jpg'
-                    : '/images/programme-frontend.jpg';
+                  const { icon: Icon, coverImg } = getProgrammeVisual(prog);
 
                   return (
                     <div
@@ -588,17 +585,31 @@ export default function HomePage() {
 
             {activeProg && (
               <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-aos="fade-up">
-                {(activeProg.modules || []).slice(0, 6).map((mod) => (
-                  <div key={mod._id || mod.order} className="solven-card p-5">
-                    <span className="inline-block rounded-lg bg-[#ECEFFF] px-2.5 py-0.5 text-[11px] font-bold text-[#2B44CC]">
-                      Module {String(mod.order).padStart(2, '0')}
-                    </span>
-                    <h3 className="mt-3 font-heading text-base font-bold text-[#182046]">
-                      {mod.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#6B7299]">{mod.summary}</p>
-                  </div>
-                ))}
+                {(activeProg.modules || []).length > 0
+                  ? (activeProg.modules || []).slice(0, 6).map((mod) => (
+                      <div key={mod._id || mod.order} className="solven-card p-5">
+                        <span className="inline-block rounded-lg bg-[#ECEFFF] px-2.5 py-0.5 text-[11px] font-bold text-[#2B44CC]">
+                          Module {String(mod.order).padStart(2, '0')}
+                        </span>
+                        <h3 className="mt-3 font-heading text-base font-bold text-[#182046]">
+                          {mod.title}
+                        </h3>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#6B7299]">{mod.summary}</p>
+                      </div>
+                    ))
+                  : (activeProg.outcomes || []).slice(0, 6).map((outcome, i) => (
+                      <div key={outcome} className="solven-card p-5">
+                        <span className="inline-block rounded-lg bg-[#ECEFFF] px-2.5 py-0.5 text-[11px] font-bold text-[#2B44CC]">
+                          Focus Area {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <h3 className="mt-3 font-heading text-base font-bold text-[#182046]">
+                          {outcome}
+                        </h3>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#6B7299]">
+                          Covered through instructor-led sessions and hands-on studio projects.
+                        </p>
+                      </div>
+                    ))}
               </div>
             )}
 

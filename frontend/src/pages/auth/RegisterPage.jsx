@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -32,13 +32,14 @@ import IconBadge from '../../components/common/IconBadge';
 import { Avatar } from '../../components/common/States';
 import { InputField, TextareaField } from '../../components/forms/FormControls';
 import { formatCurrency, formatDate, extractApiError } from '../../utils/formatters';
+import { getProgrammeVisual } from '../../utils/programmeVisuals';
 import { APPLICATION_STATUS_META } from '../../constants';
 
 const STEPS = [
   { num: 1, label: 'Personal Details', short: 'Details', desc: 'Your name, email & contact info', icon: User },
   { num: 2, label: 'Programme Track', short: 'Programme', desc: 'Choose Frontend or Backend', icon: BookOpen },
   { num: 3, label: 'Cohort Intake', short: 'Cohort', desc: 'Pick dates & available seats', icon: CalendarDays },
-  { num: 4, label: 'Account Security', short: 'Account', desc: 'Secure Firebase credentials', icon: Lock },
+  { num: 4, label: 'Account Security', short: 'Account', desc: 'Secure account credentials', icon: Lock },
   { num: 5, label: 'Tuition Payment', short: 'Payment', desc: 'Paystack checkout & plan', icon: CreditCard },
   { num: 6, label: 'Confirmation', short: 'Confirmed', desc: 'Application reference & status', icon: FileCheck2 },
 ];
@@ -88,6 +89,7 @@ export default function RegisterPage() {
 
   const [createdApplication, setCreatedApplication] = useState(null);
   const [verifiedPayment, setVerifiedPayment] = useState(null);
+  const verifiedRef = useRef('');
 
   const loadPublicCatalogue = async () => {
     try {
@@ -112,27 +114,41 @@ export default function RegisterPage() {
     loadPublicCatalogue();
   }, []);
 
-  // Handle Paystack callback redirect (?payment_ref=SOLPAY-...)
+  // Handle Paystack callback redirect (?payment_ref=SOLPAY-...) — strictly once per reference
   useEffect(() => {
     const payRef = searchParams.get('payment_ref') || searchParams.get('reference');
-    if (payRef && user) {
-      setStep(6);
-      setSubmitting(true);
-      api
-        .get(`/payments/verify/${encodeURIComponent(payRef)}`)
-        .then(async (res) => {
-          setVerifiedPayment(res.data.data);
-          const appsRes = await api.get('/applications/me');
-          setCreatedApplication(appsRes.data.data?.[0] || null);
-          await refreshProfile();
-          toast.success('Payment verified! Your application is now pending admissions review.');
-        })
-        .catch((err) => {
-          toast.error(extractApiError(err, 'Could not verify payment reference.'));
-        })
-        .finally(() => setSubmitting(false));
-    }
-  }, [searchParams, user, refreshProfile, toast]);
+    if (!payRef || !user?._id || verifiedRef.current === payRef) return;
+
+    verifiedRef.current = payRef;
+    setStep(6);
+    setSubmitting(true);
+
+    api
+      .get(`/payments/verify/${encodeURIComponent(payRef)}`)
+      .then(async (res) => {
+        setVerifiedPayment(res.data.data);
+        const appsRes = await api.get('/applications/me');
+        const latestApp = appsRes.data.data?.[0] || null;
+        setCreatedApplication(latestApp);
+        if (latestApp) {
+          setForm((prev) => ({
+            ...prev,
+            fullName: latestApp.fullName || prev.fullName,
+            email: latestApp.email || prev.email,
+            phone: latestApp.phone || prev.phone,
+            programmeId: latestApp.programme?._id || latestApp.programme || prev.programmeId,
+            cohortId: latestApp.cohort?._id || latestApp.cohort || prev.cohortId,
+            paymentPlan: latestApp.paymentPlan || prev.paymentPlan,
+          }));
+        }
+        await refreshProfile();
+        toast.success('Payment verified! Your application is now pending admissions review.');
+      })
+      .catch((err) => {
+        toast.error(extractApiError(err, 'Could not verify payment reference.'));
+      })
+      .finally(() => setSubmitting(false));
+  }, [searchParams, user?._id, refreshProfile, toast]);
 
   useEffect(() => {
     if (user) {
@@ -493,7 +509,7 @@ export default function RegisterPage() {
                           <div className="grid gap-4 sm:grid-cols-2">
                             {programmes.map((p) => {
                               const selected = form.programmeId === p._id;
-                              const isBackend = p.slug?.includes('backend');
+                              const { icon: TrackIcon, badgeVariant } = getProgrammeVisual(p);
                               return (
                                 <button
                                   type="button"
@@ -514,8 +530,8 @@ export default function RegisterPage() {
                                   <div>
                                     <div className="flex items-start justify-between gap-2">
                                       <IconBadge
-                                        icon={isBackend ? Server : Code2}
-                                        variant={selected ? 'solidIndigo' : isBackend ? 'coral' : 'indigo'}
+                                        icon={TrackIcon}
+                                        variant={selected ? 'solidIndigo' : badgeVariant}
                                       />
                                       {selected ? (
                                         <span className="inline-flex items-center gap-1 rounded-full bg-[#2B44CC] px-2.5 py-1 text-[11px] font-bold text-white">

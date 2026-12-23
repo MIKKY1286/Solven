@@ -1,4 +1,6 @@
+const axios = require('axios');
 const { Setting, AuditLog, ContactInquiry } = require('../models');
+const env = require('../config/env');
 const asyncHandler = require('../utils/asyncHandler');
 const { sendSuccess, AppError } = require('../utils/apiResponse');
 const { logAudit } = require('../services/auditService');
@@ -6,6 +8,8 @@ const { isFirebaseConfigured } = require('../config/firebase');
 const { isPaystackConfigured } = require('../services/paystackService');
 const { isResendConfigured, emailTemplates } = require('../services/emailService');
 const { isCloudinaryConfigured } = require('../services/cloudinaryService');
+const { isGoogleCalendarConfigured } = require('../services/calendarService');
+const { isWebPushConfigured } = require('../services/pushService');
 
 async function ensureSettings() {
   let s = await Setting.findOne({ key: 'platform' });
@@ -19,11 +23,12 @@ exports.getSettings = asyncHandler(async (req, res) => {
     data: settings,
     meta: {
       integrations: {
-        firebase: isFirebaseConfigured(),
+        firebase: isFirebaseConfigured() || Boolean(env.firebaseProjectId),
         paystack: isPaystackConfigured(),
         resend: isResendConfigured(),
         cloudinary: isCloudinaryConfigured(),
-        googleCalendar: false,
+        googleCalendar: isGoogleCalendarConfigured(),
+        webPush: isWebPushConfigured(),
       },
     },
   });
@@ -197,5 +202,23 @@ exports.sendTestEmail = asyncHandler(async (req, res) => {
   return sendSuccess(res, {
     message: `Test email (${template}) sent to ${to} via Resend.`,
     data: result,
+  });
+});
+
+exports.testPaystackConnection = asyncHandler(async (req, res) => {
+  if (!isPaystackConfigured()) {
+    throw new AppError('PAYSTACK_SECRET_KEY is not configured in backend/.env.', 503);
+  }
+  const response = await axios.get('https://api.paystack.co/transaction?perPage=1', {
+    headers: { Authorization: `Bearer ${env.paystackSecretKey}` },
+    timeout: 15000,
+  });
+  if (!response.data?.status) {
+    throw new AppError('Paystack rejected the configured secret key.', 502);
+  }
+  const mode = env.paystackSecretKey.startsWith('sk_live_') ? 'LIVE' : 'TEST';
+  return sendSuccess(res, {
+    message: `Paystack API verified successfully (${mode} mode).`,
+    data: { mode, connected: true },
   });
 });

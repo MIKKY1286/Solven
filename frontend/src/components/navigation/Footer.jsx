@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, ShieldCheck } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
+import InstallAppButton from '../common/InstallAppButton';
 import { LinkedInIcon, GithubIcon, XIcon, YouTubeIcon } from '../common/BrandIcons';
 
 const SOCIALS = [
@@ -56,6 +57,9 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+            <div className="mt-4">
+              <InstallAppButton variant="light" showFallbackHelp />
+            </div>
           </div>
 
           <div>
@@ -84,6 +88,7 @@ export default function Footer() {
               <li><Link to="/programmes" className="transition hover:text-white">All Programmes</Link></li>
               <li><Link to="/programmes/frontend-development" className="transition hover:text-white">Frontend Development</Link></li>
               <li><Link to="/programmes/backend-development" className="transition hover:text-white">Backend Development</Link></li>
+              <li><Link to="/programmes/ui-ux-design" className="transition hover:text-white">UI/UX Design</Link></li>
               <li><Link to="/register" className="transition hover:text-white">Apply for Admission</Link></li>
               <li><Link to="/login" className="transition hover:text-white">Portal Sign In</Link></li>
             </ul>

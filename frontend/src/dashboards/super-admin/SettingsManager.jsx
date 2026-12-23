@@ -1,23 +1,38 @@
 import { useEffect, useState } from 'react';
-import { Save, Plus, Trash2, CheckCircle2, AlertCircle, Send } from 'lucide-react';
+import { Save, Plus, Trash2, CheckCircle2, AlertCircle, Send, Mail, Shield, Eye, EyeOff } from 'lucide-react';
 import api from '../../services/api';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
 import { InputField, SelectField, TextareaField } from '../../components/forms/FormControls';
 import { LoadingSpinner } from '../../components/common/States';
 import { useToast } from '../../context/ToastContext';
-import { extractApiError } from '../../utils/formatters';
+import { extractApiError, formatDateTime } from '../../utils/formatters';
 
 export default function SettingsManager() {
   const [settings, setSettings] = useState(null);
   const [integrations, setIntegrations] = useState({});
+  const [inquiries, setInquiries] = useState([]);
+  const [auditLogs, setAuditLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [newTestimonial, setNewTestimonial] = useState({ authorName: '', authorRole: '', programmeTitle: '', quote: '', published: true });
   const [newFaq, setNewFaq] = useState({ question: '', answer: '', category: 'General' });
   const [testEmail, setTestEmail] = useState({ to: '', template: 'approved' });
   const [sendingTest, setSendingTest] = useState(false);
+  const [testingPaystack, setTestingPaystack] = useState(false);
   const toast = useToast();
+
+  const handleTestPaystack = async () => {
+    try {
+      setTestingPaystack(true);
+      const res = await api.post('/settings/test-paystack');
+      toast.success(res.data.message || 'Paystack API connection verified.');
+    } catch (err) {
+      toast.error(extractApiError(err));
+    } finally {
+      setTestingPaystack(false);
+    }
+  };
 
   const handleSendTestEmail = async (e) => {
     e.preventDefault();
@@ -35,9 +50,15 @@ export default function SettingsManager() {
   const load = async () => {
     setLoading(true);
     try {
-      const res = await api.get('/settings');
+      const [res, inqRes, logRes] = await Promise.all([
+        api.get('/settings'),
+        api.get('/settings/inquiries').catch(() => ({ data: { data: [] } })),
+        api.get('/settings/audit-logs').catch(() => ({ data: { data: [] } })),
+      ]);
       setSettings(res.data.data);
       setIntegrations(res.data.meta?.integrations || {});
+      setInquiries(inqRes.data?.data || []);
+      setAuditLogs(logRes.data?.data || []);
     } finally {
       setLoading(false);
     }
@@ -72,6 +93,16 @@ export default function SettingsManager() {
       await api.post('/settings/testimonials', newTestimonial);
       toast.success('Verified testimonial added.');
       setNewTestimonial({ authorName: '', authorRole: '', programmeTitle: '', quote: '', published: true });
+      load();
+    } catch (err) {
+      toast.error(extractApiError(err));
+    }
+  };
+
+  const handleToggleTestimonial = async (t) => {
+    try {
+      await api.patch(`/settings/testimonials/${t._id}`, { published: !t.published });
+      toast.success(t.published ? 'Testimonial unpublished.' : 'Testimonial published to homepage.');
       load();
     } catch (err) {
       toast.error(extractApiError(err));
@@ -115,23 +146,46 @@ export default function SettingsManager() {
 
       {/* Integration Health Status */}
       <div className="solven-card p-6">
-        <h2 className="font-heading text-base font-bold text-[#18246A]">External Integration Status</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-heading text-base font-bold text-[#18246A]">External Integration Status</h2>
+            <p className="mt-0.5 text-xs text-[#6B7299]">
+              Live server configuration status across authentication, payments, email, storage, and calendar.
+            </p>
+          </div>
+          {integrations.paystack && (
+            <Button size="xs" variant="secondary" loading={testingPaystack} onClick={handleTestPaystack}>
+              Verify Paystack Key
+            </Button>
+          )}
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { key: 'firebase', label: 'Firebase Admin' },
-            { key: 'paystack', label: 'Paystack' },
-            { key: 'resend', label: 'Resend Email' },
-            { key: 'cloudinary', label: 'Cloudinary Storage' },
-            { key: 'googleCalendar', label: 'Google Calendar (Future)' },
+            { key: 'firebase', label: 'Google Sign-In', sub: 'Firebase Auth' },
+            { key: 'paystack', label: 'Paystack', sub: 'Tuition Payments' },
+            { key: 'resend', label: 'Resend Email', sub: 'Lifecycle Emails' },
+            { key: 'cloudinary', label: 'Cloudinary Storage', sub: 'Materials & Uploads' },
+            { key: 'googleCalendar', label: 'Google Calendar', sub: 'Auto Google Meet' },
+            { key: 'webPush', label: 'Web Push Alerts', sub: 'Lock-Screen PWA' },
           ].map((item) => {
             const ok = Boolean(integrations[item.key]);
             return (
-              <div key={item.key} className="flex items-center justify-between rounded-lg border border-[#E1E5FA] bg-[#F6F7FF] px-3.5 py-2.5 text-xs">
-                <span className="font-semibold text-[#18246A]">{item.label}</span>
+              <div
+                key={item.key}
+                className={`flex items-center justify-between rounded-xl border px-3.5 py-3 text-xs ${
+                  ok
+                    ? 'border-[#2B44CC]/20 bg-[#ECEFFF]/45'
+                    : 'border-amber-200 bg-amber-50/50'
+                }`}
+              >
+                <div>
+                  <p className="font-bold text-[#18246A]">{item.label}</p>
+                  <p className="text-[11px] text-[#6B7299]">{ok ? 'Connected' : item.sub}</p>
+                </div>
                 {ok ? (
-                  <CheckCircle2 className="h-4 w-4 text-[#2B44CC]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2B44CC]" />
                 ) : (
-                  <AlertCircle className="h-4 w-4 text-amber-500" />
+                  <AlertCircle className="h-4 w-4 shrink-0 text-amber-500" />
                 )}
               </div>
             );
@@ -281,9 +335,23 @@ export default function SettingsManager() {
                 </div>
                 <p className="mt-1 text-xs text-[#3B4266]">"{t.quote}"</p>
               </div>
-              <Button size="xs" variant="ghost" onClick={() => handleDeleteTestimonial(t._id)}>
-                <Trash2 className="h-3.5 w-3.5 text-red-600" />
-              </Button>
+              <div className="flex shrink-0 items-center gap-1">
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  onClick={() => handleToggleTestimonial(t)}
+                  title={t.published ? 'Unpublish' : 'Publish'}
+                >
+                  {t.published ? (
+                    <EyeOff className="h-3.5 w-3.5 text-[#6B7299]" />
+                  ) : (
+                    <Eye className="h-3.5 w-3.5 text-[#2B44CC]" />
+                  )}
+                </Button>
+                <Button size="xs" variant="ghost" onClick={() => handleDeleteTestimonial(t._id)}>
+                  <Trash2 className="h-3.5 w-3.5 text-red-600" />
+                </Button>
+              </div>
             </div>
           ))}
         </div>
@@ -312,6 +380,81 @@ export default function SettingsManager() {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Contact Form Inquiries */}
+      <div className="solven-card p-6">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h2 className="flex items-center gap-2 font-heading text-base font-bold text-[#18246A]">
+              <Mail className="h-4 w-4 text-[#2B44CC]" /> Website Contact Inquiries
+            </h2>
+            <p className="mt-0.5 text-xs text-[#6B7299]">
+              Messages submitted by prospective students and visitors from the public Contact page.
+            </p>
+          </div>
+          <Badge tone="blue">{inquiries.length} total</Badge>
+        </div>
+        {inquiries.length === 0 ? (
+          <p className="mt-4 text-xs text-[#6B7299]">No contact inquiries received yet.</p>
+        ) : (
+          <div className="mt-4 space-y-3">
+            {inquiries.slice(0, 15).map((inq) => (
+              <div key={inq._id} className="rounded-xl border border-[#E1E5FA] bg-[#F6F7FF]/60 p-4 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-bold text-[#18246A]">{inq.subject}</p>
+                    <p className="text-xs text-[#6B7299]">
+                      {inq.fullName} • {inq.email}
+                      {inq.phone ? ` • ${inq.phone}` : ''}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] text-[#6B7299]">{formatDateTime(inq.createdAt)}</span>
+                    <a
+                      href={`mailto:${inq.email}?subject=${encodeURIComponent(`Re: ${inq.subject}`)}`}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#2B44CC] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#2238B0]"
+                    >
+                      Reply
+                    </a>
+                  </div>
+                </div>
+                <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-[#3B4266]">{inq.message}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Security & Admin Audit Logs */}
+      <div className="solven-card p-6">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h2 className="flex items-center gap-2 font-heading text-base font-bold text-[#18246A]">
+              <Shield className="h-4 w-4 text-[#2B44CC]" /> Recent Security & Admin Audit Logs
+            </h2>
+            <p className="mt-0.5 text-xs text-[#6B7299]">
+              Immutable record of administrative admissions, payments, cohort, and configuration actions.
+            </p>
+          </div>
+          <Badge tone="slate">Latest {Math.min(auditLogs.length, 20)}</Badge>
+        </div>
+        {auditLogs.length === 0 ? (
+          <p className="mt-4 text-xs text-[#6B7299]">No audit events logged yet.</p>
+        ) : (
+          <div className="mt-4 max-h-80 divide-y divide-[#E1E5FA] overflow-y-auto rounded-xl border border-[#E1E5FA]">
+            {auditLogs.slice(0, 20).map((log) => (
+              <div key={log._id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
+                <div className="min-w-0">
+                  <span className="font-mono text-[11px] font-bold text-[#2B44CC]">{log.action}</span>
+                  <span className="mx-1.5 text-slate-300">•</span>
+                  <span className="text-[#18246A]">{log.summary}</span>
+                </div>
+                <span className="shrink-0 text-[11px] text-[#6B7299]">{formatDateTime(log.createdAt)}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

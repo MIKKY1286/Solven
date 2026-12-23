@@ -3,6 +3,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const { sendSuccess, AppError } = require('../utils/apiResponse');
 const { ROLES } = require('../utils/constants');
 const { logAudit } = require('../services/auditService');
+const { createNotification } = require('../services/notificationService');
 
 exports.listCohorts = asyncHandler(async (req, res) => {
   const filter = {};
@@ -115,6 +116,20 @@ exports.createCohort = asyncHandler(async (req, res) => {
     summary: `Created cohort ${cohort.name} (${cohort.code})`,
   });
 
+  if (instructors.length) {
+    await Promise.all(
+      instructors.map((instId) =>
+        createNotification({
+          recipient: instId,
+          title: `Assigned to Cohort: ${cohort.name}`,
+          message: `You have been assigned to teach ${progDoc.title} — ${cohort.name} (${cohort.code}).`,
+          type: 'system',
+          link: '/instructor/cohorts',
+        })
+      )
+    );
+  }
+
   const populated = await Cohort.findById(cohort._id)
     .populate('programme', 'title slug fee currency')
     .populate('instructors', 'fullName email avatarUrl');
@@ -145,12 +160,32 @@ exports.updateCohort = asyncHandler(async (req, res) => {
     'status',
   ];
 
+  const previousInstructors = (cohort.instructors || []).map((id) => String(id));
+
   for (const f of fields) {
     if (req.body[f] !== undefined) {
       cohort[f] = f === 'code' ? String(req.body[f]).toUpperCase() : req.body[f];
     }
   }
   await cohort.save();
+
+  const newlyAssigned = (cohort.instructors || [])
+    .map((id) => String(id))
+    .filter((id) => !previousInstructors.includes(id));
+
+  if (newlyAssigned.length) {
+    await Promise.all(
+      newlyAssigned.map((instId) =>
+        createNotification({
+          recipient: instId,
+          title: `Assigned to Cohort: ${cohort.name}`,
+          message: `You have been assigned as an instructor for ${cohort.name} (${cohort.code}).`,
+          type: 'system',
+          link: '/instructor/cohorts',
+        })
+      )
+    );
+  }
 
   await logAudit({
     req,

@@ -6,7 +6,7 @@ const { sendSuccess, AppError } = require('../utils/apiResponse');
 const { APPLICATION_STATUSES, PAYMENT_STATUSES, PAYMENT_TYPES, ROLES } = require('../utils/constants');
 const paystackService = require('../services/paystackService');
 const { emailTemplates } = require('../services/emailService');
-const { createNotification } = require('../services/notificationService');
+const { createNotification, notifyAdmins } = require('../services/notificationService');
 const { logAudit } = require('../services/auditService');
 const { toCsv } = require('../utils/csv');
 
@@ -102,6 +102,14 @@ async function finalizeConfirmedPayment(payment, paystackData = {}) {
       message: `Your payment of ${payment.currency} ${payment.amount.toLocaleString()} (Receipt ${payment.receiptNumber}) is verified. Your application is now awaiting admissions review.`,
       type: 'payment',
       link: '/student',
+    });
+
+    await notifyAdmins({
+      title: 'Tuition Payment Verified',
+      message: `${application.fullName} paid ${payment.currency} ${payment.amount.toLocaleString()} for ${application.programme?.title || 'SOLVENN Programme'} (Receipt ${payment.receiptNumber}). Ready for admissions review.`,
+      type: 'payment',
+      pathSuffix: '/payments',
+      permission: 'manage_payments',
     });
 
     await emailTemplates.paymentConfirmation({

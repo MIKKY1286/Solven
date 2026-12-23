@@ -71,6 +71,7 @@ export default function StudentOverview() {
           value={`${primary?.progressPercentage || 0}%`}
           subtext={primary?.programme?.title || 'Enrolled Track'}
           icon={BookOpen}
+          to="/student/programme"
         />
         <StatCard
           label="Attendance Rate"
@@ -78,6 +79,7 @@ export default function StudentOverview() {
           subtext="Recorded live sessions"
           icon={CheckSquare}
           accent="navy"
+          to="/student/attendance"
         />
         <StatCard
           label="Pending Assignments"
@@ -85,6 +87,7 @@ export default function StudentOverview() {
           subtext={`${data?.completedSubmissionsCount || 0} submitted`}
           icon={ClipboardList}
           accent="amber"
+          to="/student/assignments"
         />
         <StatCard
           label="Upcoming Classes"
@@ -92,6 +95,7 @@ export default function StudentOverview() {
           subtext="Scheduled via Google Meet"
           icon={Video}
           accent="blue"
+          to="/student/classes"
         />
       </div>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, ExternalLink, Edit2, XCircle } from 'lucide-react';
+import { Plus, ExternalLink, Edit2, XCircle, Trash2 } from 'lucide-react';
 import { GoogleMeetIcon } from '../../components/common/BrandIcons';
 import api from '../../services/api';
 import Button from '../../components/common/Button';
@@ -28,6 +28,7 @@ export default function ClassSchedulerManager() {
     startTime: '19:00 WAT',
     durationMinutes: 90,
     meetLink: '',
+    autoGenerateMeet: false,
   };
   const [form, setForm] = useState(emptyForm);
 
@@ -97,6 +98,23 @@ export default function ClassSchedulerManager() {
     try {
       await api.patch(`/classes/${s._id}`, { status: 'cancelled' });
       toast.success('Class session cancelled.');
+      load();
+    } catch (err) {
+      toast.error(extractApiError(err));
+    }
+  };
+
+  const handleDelete = async (s) => {
+    const ok = await confirmAction({
+      title: 'Delete this class session?',
+      text: `Permanently remove "${s.title}" from the class schedule?`,
+      confirmButtonText: 'Delete Session',
+      variant: 'danger',
+    });
+    if (!ok) return;
+    try {
+      await api.delete(`/classes/${s._id}`);
+      toast.info('Class session deleted.');
       load();
     } catch (err) {
       toast.error(extractApiError(err));
@@ -175,9 +193,13 @@ export default function ClassSchedulerManager() {
                 <Button size="xs" variant="secondary" onClick={() => openEdit(s)}>
                   <Edit2 className="h-3.5 w-3.5" />
                 </Button>
-                {s.status !== 'cancelled' && (
-                  <Button size="xs" variant="ghost" onClick={() => handleCancel(s)}>
-                    <XCircle className="h-3.5 w-3.5 text-red-600" />
+                {s.status !== 'cancelled' ? (
+                  <Button size="xs" variant="ghost" onClick={() => handleCancel(s)} title="Cancel class">
+                    <XCircle className="h-3.5 w-3.5 text-amber-600" />
+                  </Button>
+                ) : (
+                  <Button size="xs" variant="ghost" onClick={() => handleDelete(s)} title="Delete cancelled class">
+                    <Trash2 className="h-3.5 w-3.5 text-red-600" />
                   </Button>
                 )}
               </div>
@@ -238,14 +260,27 @@ export default function ClassSchedulerManager() {
               onChange={(e) => setForm({ ...form, durationMinutes: e.target.value })}
             />
           </div>
-          <InputField
-            label="Google Meet Link"
-            type="url"
-            required
-            placeholder="https://meet.google.com/xxx-yyyy-zzz"
-            value={form.meetLink}
-            onChange={(e) => setForm({ ...form, meetLink: e.target.value })}
-          />
+          {!editing && (
+            <label className="flex items-center gap-2.5 rounded-xl border border-[#E1E5FA] bg-[#F6F7FF] px-3.5 py-2.5 text-xs font-semibold text-[#182046]">
+              <input
+                type="checkbox"
+                checked={Boolean(form.autoGenerateMeet)}
+                onChange={(e) => setForm({ ...form, autoGenerateMeet: e.target.checked })}
+                className="h-4 w-4 rounded text-[#2B44CC]"
+              />
+              Auto-generate Google Meet link via Google Calendar API
+            </label>
+          )}
+          {!form.autoGenerateMeet && (
+            <InputField
+              label="Google Meet Link"
+              type="url"
+              required={!form.autoGenerateMeet}
+              placeholder="https://meet.google.com/xxx-yyyy-zzz"
+              value={form.meetLink}
+              onChange={(e) => setForm({ ...form, meetLink: e.target.value })}
+            />
+          )}
           <TextareaField
             label="Description / Agenda"
             rows={3}
