@@ -1,7 +1,7 @@
 {
   "name": "SOLVENN Technology Academy",
   "short_name": "SOLVENN",
-  "description": "Learn. Build. Become. Structured Frontend & Backend Engineering Academy and Learning Management Platform.",
+  "description": "Learn. Build. Become. Structured UI/UX Design, Frontend & Backend Technology Academy and Learning Management Platform.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

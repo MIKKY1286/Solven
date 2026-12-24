@@ -24,7 +24,7 @@ export default function CurriculumPage() {
             Every module designed for engineering clarity.
           </h1>
           <p className="mt-4 max-w-2xl text-base text-slate-300">
-            Explore the full syllabus for Frontend Development and Backend Development—continuously
+            Explore the full module-by-module syllabus across all SOLVENN programmes—continuously
             maintained by SOLVENN's academic team.
           </p>
         </div>

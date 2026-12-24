@@ -37,7 +37,7 @@ import { APPLICATION_STATUS_META } from '../../constants';
 
 const STEPS = [
   { num: 1, label: 'Personal Details', short: 'Details', desc: 'Your name, email & contact info', icon: User },
-  { num: 2, label: 'Programme Track', short: 'Programme', desc: 'Choose Frontend or Backend', icon: BookOpen },
+  { num: 2, label: 'Programme Track', short: 'Programme', desc: 'Choose your specialisation track', icon: BookOpen },
   { num: 3, label: 'Cohort Intake', short: 'Cohort', desc: 'Pick dates & available seats', icon: CalendarDays },
   { num: 4, label: 'Account Security', short: 'Account', desc: 'Secure account credentials', icon: Lock },
   { num: 5, label: 'Tuition Payment', short: 'Payment', desc: 'Paystack checkout & plan', icon: CreditCard },
@@ -482,13 +482,13 @@ export default function RegisterPage() {
                             Choose Your Programme Track
                           </h2>
                           <p className="mt-1 text-sm text-[#6B7299]">
-                            Select the structured engineering programme you want to enrol in.
+                            Select the structured design or engineering programme you want to enrol in.
                           </p>
                         </div>
 
                         {loadingInit ? (
                           <div className="grid gap-4 sm:grid-cols-2">
-                            {[1, 2].map((n) => (
+                            {[1, 2, 3].map((n) => (
                               <div key={n} className="h-52 animate-pulse rounded-2xl bg-[#F6F7FF]" />
                             ))}
                           </div>

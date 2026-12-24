@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Code2,
   Server,
+  Palette,
   CheckCircle2,
   Layers,
   Users,
@@ -47,7 +48,7 @@ const WHY_SOLVEN = [
     icon: Users,
     variant: 'indigo',
     title: 'Experienced Instructors',
-    description: 'Learn directly from practising software engineers who lead live sessions, grade submissions, and give direct feedback.',
+    description: 'Learn directly from practising engineers and product designers who lead live sessions, grade submissions, and give direct feedback.',
   },
   {
     icon: GitBranch,
@@ -70,7 +71,7 @@ const WHY_SOLVEN = [
 ];
 
 const JOURNEY_STEPS = [
-  { step: '01', title: 'Explore Programmes', text: 'Compare Frontend and Backend tracks, review module syllabi, and check cohort schedules.' },
+  { step: '01', title: 'Explore Programmes', text: 'Compare our structured design & engineering tracks, review module syllabi, and check cohort schedules.' },
   { step: '02', title: 'Apply for Admission', text: 'Select your preferred programme and open cohort, then create your SOLVENN student account.' },
   { step: '03', title: 'Complete Payment', text: 'Pay securely through Paystack using full tuition, deposit, or configured instalment options.' },
   { step: '04', title: 'Get Approved', text: 'Our admissions board verifies your payment and approves your seat to maintain cohort quality.' },
@@ -124,8 +125,8 @@ export default function HomePage() {
                 </h1>
 
                 <p className="mt-5 text-base leading-relaxed text-[#3B4266]">
-                  Master modern web development through structured, practical training designed to
-                  help you turn your passion for technology into real-world skills.
+                  Master modern product design and web development through structured, practical training designed to
+                  help you turn your ambition in technology into real-world skills.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -150,8 +151,17 @@ export default function HomePage() {
 
                 <div className="mt-8 grid grid-cols-3 gap-4 border-t border-[#2B44CC]/15 pt-6">
                   <div>
-                    <p className="font-heading text-xl font-extrabold text-[#182046]">2 Tracks</p>
-                    <p className="text-xs font-medium text-[#3B4266]">Frontend & Backend</p>
+                    <p className="font-heading text-xl font-extrabold text-[#182046]">
+                      {programmes.length || 3} {(programmes.length || 3) === 1 ? 'Track' : 'Tracks'}
+                    </p>
+                    <p className="text-xs font-medium text-[#3B4266]">
+                      {programmes.length > 0
+                        ? programmes
+                            .slice(0, 3)
+                            .map((p) => p.title.replace(/\s+(Development|Design)$/i, ''))
+                            .join(', ') + (programmes.length > 3 ? ` +${programmes.length - 3}` : '')
+                        : 'UI/UX, Frontend & Backend'}
+                    </p>
                   </div>
                   <div>
                     <p className="font-heading text-xl font-extrabold text-[#182046]">12 Modules</p>
@@ -283,7 +293,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className={`mt-12 grid gap-8 ${programmes.length >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
+          <div className={`mt-12 grid gap-8 ${programmes.length === 0 || programmes.length >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
             {programmes.length > 0
               ? programmes.map((prog, idx) => {
                   const { icon: Icon, coverImg } = getProgrammeVisual(prog);
@@ -382,6 +392,19 @@ export default function HomePage() {
                   );
                 })
               : [
+                  {
+                    slug: 'ui-ux-design',
+                    title: 'UI/UX Design',
+                    cover: '/images/programme-uiux.jpg',
+                    icon: Palette,
+                    desc: 'Master the art of designing beautiful, user-friendly digital experiences with Figma, prototyping, and design systems.',
+                    tech: ['Figma', 'FigJam', 'Design Systems', 'Prototyping', 'Wireframing', 'Usability Testing'],
+                    outcomes: [
+                      'Conduct user research, personas, and journey mapping',
+                      'Design responsive web & mobile interfaces in Figma',
+                      'Build interactive prototypes and a standout portfolio',
+                    ],
+                  },
                   {
                     slug: 'frontend-development',
                     title: 'Frontend Development',
@@ -631,7 +654,7 @@ export default function HomePage() {
                 Our Faculty
               </p>
               <h2 className="mt-2 font-heading text-3xl font-extrabold text-[#182046]">
-                Learn from practising software engineers.
+                Learn from practising engineers and designers.
               </h2>
             </div>
             <Link to="/instructors" className="text-sm font-bold text-[#2B44CC] hover:text-[#F05A1F]">

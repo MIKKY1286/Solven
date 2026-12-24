@@ -21,7 +21,7 @@ const QUICK_LINKS = [
   {
     to: '/programmes',
     title: 'Explore Programmes',
-    desc: 'Frontend & Backend engineering tracks',
+    desc: 'UI/UX, Frontend & Backend tracks',
     icon: BookOpen,
   },
   {

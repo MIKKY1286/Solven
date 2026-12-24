@@ -18,7 +18,7 @@ export default function AboutPage() {
               Engineering education built on structure, accountability, and real output.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-[#3B4266]">
-              SOLVENN exists to transform committed learners into disciplined software engineers through
+              SOLVENN exists to transform committed learners into disciplined software engineers and product designers through
               cohort-based live instruction, rigorous curriculum standards, and practical software delivery.
             </p>
           </div>
@@ -56,7 +56,7 @@ export default function AboutPage() {
             <ul className="space-y-3 pt-2 text-sm text-[#182046]">
               {[
                 'Separate payment verification and admission board approval',
-                'Live interactive classes led by practising software engineers',
+                'Live interactive classes led by practising engineers and designers',
                 'Structured 12-module curricula with graded practical assignments',
                 'Publicly verifiable PDF certificates tied to academic metrics',
               ].map((pt) => (
@@ -89,7 +89,7 @@ export default function AboutPage() {
         <div className="solven-container flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <div>
             <h2 className="font-heading text-2xl font-extrabold text-[#182046]">
-              Explore our Frontend & Backend tracks
+              Explore all SOLVENN career tracks
             </h2>
             <p className="mt-1 text-sm text-[#6B7299]">
               Review detailed 12-module curricula and upcoming cohort start dates.
